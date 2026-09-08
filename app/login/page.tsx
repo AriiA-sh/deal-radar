@@ -5,6 +5,116 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { loginSchema } from "@/lib/validation/schemas";
 
+const MailIcon = () => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect x="3" y="5" width="18" height="14" rx="3" />
+    <path d="m3 7 9 6 9-6" />
+  </svg>
+);
+
+const LockIcon = () => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect x="4" y="11" width="16" height="10" rx="2" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </svg>
+);
+
+const UserIcon = () => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 20c1.5-3.5 4.6-5 8-5s6.5 1.5 8 5" />
+  </svg>
+);
+
+const ArrowIcon = () => (
+  <svg
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M19 12H5" />
+    <path d="m12 19-7-7 7-7" />
+  </svg>
+);
+
+const RadarMark = () => (
+  <span className="login-logo-mark animate-pop">
+    <svg
+      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+      fill="none"
+      stroke="#fff"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+    >
+      <circle cx="12" cy="12" r="9" opacity="0.6" />
+      <circle cx="12" cy="12" r="4" opacity="0.6" />
+      <path d="M12 12L19.5 6.5" />
+      <circle cx="12" cy="12" r="1.3" fill="#fff" stroke="none" />
+    </svg>
+  </span>
+);
+
+function RadarVisual() {
+  const blips: { style: React.CSSProperties; hot?: boolean; key: number }[] = [
+    { key: 1, style: { insetInlineStart: "64%", top: "28%" } },
+    { key: 2, style: { insetInlineStart: "32%", top: "56%", animationDelay: "0.7s" }, hot: true },
+    { key: 3, style: { insetInlineStart: "70%", top: "64%", animationDelay: "1.4s" } },
+    { key: 4, style: { insetInlineStart: "48%", top: "40%", animationDelay: "2.1s" } },
+  ];
+  return (
+    <div className="radar animate-scale-in" aria-hidden="true">
+      <span className="radar-ring r1" />
+      <span className="radar-ring r2" />
+      <span className="radar-ring r3" />
+      <span className="radar-ring r4" />
+      <span className="radar-cross" />
+      <span className="radar-sweep" />
+      {blips.map((b) => (
+        <span
+          key={b.key}
+          className={`radar-blip${b.hot ? " hot" : ""}`}
+          style={b.style}
+        />
+      ))}
+      <span className="radar-hub" />
+    </div>
+  );
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<"login" | "signup">("login");
@@ -57,62 +167,148 @@ export default function LoginPage() {
     }
   }
 
+  const toggleMode = () => {
+    setMode(mode === "login" ? "signup" : "login");
+    setError(null);
+    setSuccess(null);
+  };
+
   return (
-    <main className="login-wrapper flex min-h-screen items-center justify-center p-6">
-      <div className="login-card">
-        <h1 className="login-title">دیل رادار</h1>
-        <p className="login-subtitle">دستیار هوشمند بستن معامله برای مشاوران املاک</p>
+    <main className="login-shell">
+      <div className="login-blob blob-a" aria-hidden="true" />
+      <div className="login-blob blob-b" aria-hidden="true" />
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {mode === "signup" && (
-            <div>
-              <label className="label">نام</label>
-              <input
-                className="input"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="نام شما"
-              />
+      <div className="relative grid min-h-screen lg:grid-cols-2">
+        <section className="login-form-side">
+          <div className="mb-7 flex flex-col items-center gap-1 lg:hidden">
+            <RadarMark />
+            <h1 className="login-app-name">دیل رادار</h1>
+            <p className="login-tagline">دستیار هوشمند بستن معامله برای مشاوران املاک</p>
+          </div>
+
+          <div className="login-card">
+            <div className="login-logo-row">
+              <RadarMark />
+              <div>
+                <p className="login-app-name">دیل رادار</p>
+                <p className="login-tagline">دستیار بستن معامله</p>
+              </div>
             </div>
-          )}
-          <div>
-            <label className="label">ایمیل</label>
-            <input
-              className="input"
-              type="email"
-              dir="ltr"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {mode === "signup" && (
+                <div>
+                  <label className="label" htmlFor="name">
+                    نام
+                  </label>
+                  <div className="login-field">
+                    <span className="login-field-icon">
+                      <UserIcon />
+                    </span>
+                    <input
+                      id="name"
+                      className="input"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="نام شما"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <label className="label" htmlFor="email">
+                  ایمیل
+                </label>
+                <div className="login-field">
+                  <span className="login-field-icon">
+                    <MailIcon />
+                  </span>
+                  <input
+                    id="email"
+                    className="input"
+                    type="email"
+                    dir="ltr"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="label" htmlFor="password">
+                  رمز عبور
+                </label>
+                <div className="login-field">
+                  <span className="login-field-icon">
+                    <LockIcon />
+                  </span>
+                  <input
+                    id="password"
+                    className="input"
+                    type="password"
+                    dir="ltr"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    minLength={6}
+                    required
+                  />
+                </div>
+              </div>
+
+              {error && <p className="login-error">{error}</p>}
+              {success && <p className="login-success">{success}</p>}
+
+              <button type="submit" className="btn-primary btn-glow w-full" disabled={loading}>
+                {loading ? (
+                  <span className="login-spinner" aria-hidden="true" />
+                ) : (
+                  <>
+                    {mode === "login" ? "ورود" : "ثبت‌نام"}
+                    <ArrowIcon />
+                  </>
+                )}
+              </button>
+            </form>
+
+            {!success && (
+              <button type="button" className="login-toggle" onClick={toggleMode}>
+                {mode === "login" ? "حساب نداری؟ ثبت‌نام کن" : "حساب داری؟ وارد شو"}
+              </button>
+            )}
           </div>
-          <div>
-            <label className="label">رمز عبور</label>
-            <input
-              className="input"
-              type="password"
-              dir="ltr"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              minLength={6}
-              required
-            />
+
+          <p className="login-trust">اطلاعات شما نزد ما محرمانه و امن است</p>
+        </section>
+
+        <aside className="login-showcase hidden lg:flex">
+          <div className="showcase-inner">
+            <span className="login-eyebrow">
+              <span className="dot" />
+              دستیار هوشمند مشاوران املاک
+            </span>
+
+            <RadarVisual />
+
+            <div className="login-showcase-copy">
+              <h1 className="login-h1">
+                معامله‌ات را مثل <span className="grad">رادار</span> ببین
+              </h1>
+              <p className="login-lead">
+                نمره هوشمند هر مشتری و هر ملک را قبل از گفتگو می‌بینی؛ طوری وارد مذاکره می‌شوی که
+                دقیقاً بدانی کجا ایستاده‌ای.
+              </p>
+            </div>
+
+            <div className="login-chips">
+              <span className="chip">🚀 امتیاز هوشمند مشتری و ملک</span>
+              <span className="chip">🤖 اصل داستان با هوش مصنوعی</span>
+              <span className="chip">🎯 پیگیری قدم‌به‌قدم تا قرارداد</span>
+            </div>
           </div>
-
-          {error && <p className="login-error">{error}</p>}
-          {success && <p className="login-success">{success}</p>}
-
-          <button type="submit" className="btn-primary btn-glow w-full" disabled={loading}>
-            {loading ? "..." : mode === "login" ? "ورود" : "ثبت‌نام"}
-          </button>
-        </form>
-
-        <button
-          className="login-toggle"
-          onClick={() => { setMode(mode === "login" ? "signup" : "login"); setError(null); setSuccess(null); }}
-        >
-          {mode === "login" ? "حساب نداری؟ ثبت‌نام کن" : "حساب داری؟ وارد شو"}
-        </button>
+        </aside>
       </div>
     </main>
   );

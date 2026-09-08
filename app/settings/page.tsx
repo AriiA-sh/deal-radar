@@ -43,7 +43,7 @@ export default async function SettingsPage() {
 
         <div className="card animate-fade-up d3">
           <div className="mb-2 flex items-center gap-2">
-            <h3 className="font-bold text-gray-800">تحلیل هوشمند (LLM)</h3>
+            <h3 className="font-bold text-gray-800">تحلیل هوشمند</h3>
             <span
               className={`badge ${
                 aiOn ? "bg-emerald-50 text-emerald-600" : "bg-gray-100 text-gray-400"
@@ -52,10 +52,19 @@ export default async function SettingsPage() {
               {aiOn ? "فعال" : "غیرفعال"}
             </span>
           </div>
-          <p className="mt-2 text-xs leading-5 text-gray-400">
-            برای فعال‌سازی، متغیر GEMINI_API_KEY را در فایل env.local. تنظیم کن.
-            محاسبات امتیاز بدون AI هم کار می‌کند؛ AI فقط یادداشت‌ها را تفسیر و قدم بعدی را پیشنهاد می‌دهد.
-          </p>
+
+          {aiOn ? (
+            <p className="mt-2 text-xs leading-6 text-gray-500">
+              برای هر پرونده گوشه‌ای با عنوان «اصل داستان این معامله» باز می‌شود؛
+              در چند جمله می‌گوید مشتری کجای مسیر است، چرا این امتیاز را دارد،
+              خطر یا فرصت اصلی کجاست و قدم بعدی چیست.
+            </p>
+          ) : (
+            <p className="mt-2 text-xs leading-6 text-gray-500">
+              این بخش در نسخه‌ای که در اختیار توست هنوز فعال نشده است.
+              برای فعال‌سازی با تیم پشتیبانی هماهنگ کن؛ بقیه امور اپ بدون آن کامل کار می‌کند.
+            </p>
+          )}
         </div>
 
         <div className="card animate-fade-up d4 border-amber-200/70 bg-amber-50/70 text-xs leading-6 text-amber-800">

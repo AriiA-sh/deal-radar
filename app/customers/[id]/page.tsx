@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AppShell from "@/components/layout/AppShell";
 import NewInteractionForm from "@/components/interaction/NewInteractionForm";
+import CustomerInsight from "@/components/ai/CustomerInsight";
 import ScoreRing from "@/components/ui/ScoreRing";
 import { createClient } from "@/lib/supabase/server";
 import { computeDealScore } from "@/lib/scoring/deal-score";
@@ -99,6 +100,11 @@ export default async function CustomerDetailPage({
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
+        {/* تحلیل هوشمند: اصل داستان */}
+        <div className="lg:col-span-2">
+          <CustomerInsight customerId={customer.id} score={deal.score} />
+        </div>
+
         {/* فاکتورهای امتیاز */}
         <div className="card animate-fade-up d2">
           <h3 className="mb-4 font-bold text-gray-800">چرا این امتیاز؟</h3>
