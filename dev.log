@@ -1,0 +1,50 @@
+   ▲ Next.js 15.5.24
+   - Local:        http://localhost:3000
+   - Network:      http://10.183.56.47:3000
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 6.8s
+ ○ Compiling /middleware ...
+ ✓ Compiled /middleware in 4.6s (170 modules)
+ ○ Compiling /login ...
+ ✓ Compiled /login in 14.4s (716 modules)
+ GET /login 200 in 2647ms
+ GET /login 200 in 641ms
+ ○ Compiling /icon.svg ...
+ ✓ Compiled /properties in 1535ms (421 modules)
+ ✓ Compiled in 3.6s (315 modules)
+ GET /icon.svg?98c4a35253a2f390 200 in 8363ms
+ GET /properties 200 in 15196ms
+ GET /icon.svg?98c4a35253a2f390 200 in 69ms
+ GET /login 200 in 634ms
+ GET /icon.svg?98c4a35253a2f390 200 in 93ms
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 1870ms (857 modules)
+ GET /dashboard 200 in 5112ms
+ GET /icon.svg?98c4a35253a2f390 200 in 114ms
+ GET /properties 200 in 1053ms
+ GET /icon.svg?98c4a35253a2f390 200 in 40ms
+ ○ Compiling /customers ...
+ ✓ Compiled /customers in 1293ms (865 modules)
+ GET /customers 200 in 4598ms
+ GET /icon.svg?98c4a35253a2f390 200 in 95ms
+ ○ Compiling /customers/[id] ...
+ ✓ Compiled /customers/[id] in 3.2s (886 modules)
+ GET /customers/34cade36-bff0-4b01-9655-6b49c70dc701 200 in 9680ms
+ GET /icon.svg?98c4a35253a2f390 200 in 82ms
+ GET /dashboard 200 in 2985ms
+ GET /icon.svg?98c4a35253a2f390 200 in 53ms
+ GET /dashboard 200 in 2866ms
+ GET /login 200 in 799ms
+ GET /icon.svg?98c4a35253a2f390 200 in 66ms
+ GET /login 200 in 296ms
+ GET /icon.svg?98c4a35253a2f390 200 in 97ms
+ GET /properties 200 in 9787ms
+ GET /icon.svg?98c4a35253a2f390 200 in 93ms
+ GET /customers 200 in 3967ms
+ GET /icon.svg?98c4a35253a2f390 200 in 54ms
+ GET /customers/34cade36-bff0-4b01-9655-6b49c70dc701 200 in 1563ms
+ GET /icon.svg?98c4a35253a2f390 200 in 59ms
+ GET /dashboard 200 in 1882ms
+ GET /icon.svg?98c4a35253a2f390 200 in 45ms
