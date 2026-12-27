@@ -37,16 +37,16 @@ export default async function CustomersPage({
         (c) => c.name.includes(q) || (c.phone ?? "").includes(q)
       );
   } catch (e) {
-    error = e instanceof Error ? e.message : "خطا";
+    error = e instanceof Error ? e.message : "Error";
   }
 
   return (
     <AppShell active="/customers">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 animate-fade-up">
         <div>
-          <h1 className="text-2xl font-extrabold text-gray-800">مشتری‌ها</h1>
+          <h1 className="text-2xl font-extrabold text-gray-800">Customers</h1>
           <p className="mt-1 text-[13px] text-gray-400">
-            {customers.length.toLocaleString("fa-IR")} مشتری ثبت‌شده
+            {customers.length.toLocaleString("en-US")} customers
           </p>
         </div>
         <NewCustomerForm />
@@ -57,10 +57,10 @@ export default async function CustomersPage({
           name="q"
           defaultValue={q}
           className="input max-w-xs"
-          placeholder="جستجوی نام یا تلفن..."
+          placeholder="Search by name or phone..."
         />
         <select name="stage" defaultValue={stage ?? ""} className="input max-w-44">
-          <option value="">همه مراحل</option>
+          <option value="">All stages</option>
           {Object.entries(STAGE_LABELS).map(([k, v]) => (
             <option key={k} value={k}>
               {v}
@@ -68,7 +68,7 @@ export default async function CustomersPage({
           ))}
         </select>
         <button type="submit" className="btn-ghost">
-          فیلتر
+          Filter
         </button>
       </form>
 
@@ -78,8 +78,8 @@ export default async function CustomersPage({
 
       {!error && customers.length === 0 && (
         <div className="card animate-scale-in border-dashed border-indigo-200 bg-indigo-50/40 text-center">
-          <p className="text-sm font-bold text-gray-700">هنوز مشتری ثبت نشده است.</p>
-          <p className="mt-1 text-xs text-gray-400">روی «مشتری جدید» کلیک کن.</p>
+          <p className="text-sm font-bold text-gray-700">No customers yet.</p>
+          <p className="mt-1 text-xs text-gray-400">Click “New customer” to add one.</p>
         </div>
       )}
 
@@ -102,10 +102,10 @@ export default async function CustomersPage({
                 </span>
               </p>
               <p className="mt-1.5 text-[11px] text-gray-400">
-                بودجه: {formatToman(c.budget_min)} تا {formatToman(c.budget_max)}
+                Budget: {formatToman(c.budget_min)} to {formatToman(c.budget_max)}
                 {c.areas.length > 0 && (
                   <span className="ms-1 text-gray-300">
-                    — {c.areas.join("، ")}
+                    — {c.areas.join(", ")}
                   </span>
                 )}
               </p>
@@ -115,7 +115,7 @@ export default async function CustomersPage({
               <span
                 className={`bg-gradient-to-l ${scoreColor(c.score)} rounded-full px-2.5 py-1 text-[11px] font-bold shadow-sm`}
               >
-                {c.score.toLocaleString("fa-IR")}
+                {c.score.toLocaleString("en-US")}
               </span>
               <div className="h-1 w-14 overflow-hidden rounded-full bg-gray-100">
                 <div

@@ -11,10 +11,10 @@ import {
 } from "@/components/Icons";
 
 const NAV_ITEMS = [
-  { href: "/dashboard", label: "امروز", Icon: TodayIcon },
-  { href: "/customers", label: "مشتری‌ها", Icon: CustomersIcon },
-  { href: "/properties", label: "فایل‌ها", Icon: PropertiesIcon },
-  { href: "/settings", label: "تنظیمات", Icon: SettingsIcon },
+  { href: "/dashboard", label: "Today", Icon: TodayIcon },
+  { href: "/customers", label: "Customers", Icon: CustomersIcon },
+  { href: "/properties", label: "Listings", Icon: PropertiesIcon },
+  { href: "/settings", label: "Settings", Icon: SettingsIcon },
 ] as const;
 
 export default function AppShell({
@@ -33,9 +33,9 @@ export default function AppShell({
             <RadarIcon className="h-5 w-5 text-white" />
           </div>
           <div>
-            <p className="text-sm font-bold text-gray-800">دیل رادار</p>
+            <p className="text-sm font-bold text-gray-800">Deal Radar</p>
             <p className="mt-0.5 text-[10px] leading-3 text-gray-400">
-              امروز روی چه چیزی کار کنم؟
+              What should I work on today?
             </p>
           </div>
         </div>
@@ -66,7 +66,7 @@ export default function AppShell({
           <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 shadow-md shadow-indigo-500/20">
             <RadarIcon className="h-4 w-4 text-white" />
           </div>
-          <span className="text-sm font-bold text-gray-800">دیل رادار</span>
+          <span className="text-sm font-bold text-gray-800">Deal Radar</span>
         </div>
         <SignOutButton className="text-[11px]" />
       </div>

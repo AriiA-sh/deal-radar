@@ -59,15 +59,15 @@ export async function GET(request: Request) {
       strongestFactor: strongest ? `${strongest.label} — ${strongest.detail}` : "",
       weakestFactor: weakest ? `${weakest.label} — ${weakest.detail}` : "",
       bestMatch: bestMatch
-        ? `تطابق ${bestMatch.score}٪ (بر اساس دلایل: ${bestMatch.reasons
+        ? `Match ${bestMatch.score}% (based on: ${bestMatch.reasons
             .slice(0, 2)
             .map((r) => r.detail)
             .filter(Boolean)
-            .join("، ")})`
-        : "فعلاً فایل مناسبی موجود نیست",
+            .join(", ")})`
+        : "No suitable listing available right now",
       lastInteractionLabel: customer.last_interaction_at
-        ? `${daysSince(customer.last_interaction_at)} روز پیش`
-        : "هیچ تعاملی ثبت نشده",
+        ? `${daysSince(customer.last_interaction_at)} days ago`
+        : "No interactions logged",
       interactions: interactions.slice(0, 5).map((i) => {
         const ai = i.ai_signals as AiSignals | null;
         return {

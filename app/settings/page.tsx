@@ -11,9 +11,9 @@ export default async function SettingsPage() {
   return (
     <AppShell active="/settings">
       <div className="mb-6 animate-fade-up">
-        <h1 className="text-2xl font-extrabold text-gray-800">تنظیمات</h1>
+        <h1 className="text-2xl font-extrabold text-gray-800">Settings</h1>
         <p className="mt-1 text-[13px] text-gray-400">
-          تنظیمات حساب و وضعیت سرویس‌ها
+          Account settings and service status
         </p>
       </div>
 
@@ -21,55 +21,55 @@ export default async function SettingsPage() {
         <div className="card animate-fade-up d1">
           <div className="mb-1 flex items-center gap-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 text-sm font-bold text-white shadow-md shadow-indigo-500/25">
-              {(user?.email?.[0] ?? "؟").toLocaleUpperCase()}
+              {(user?.email?.[0] ?? "?").toLocaleUpperCase()}
             </div>
-            <h3 className="font-bold text-gray-800">پروفایل</h3>
+            <h3 className="font-bold text-gray-800">Profile</h3>
           </div>
           <p className="mt-3 text-sm text-gray-600" dir="ltr">
             {user?.email ?? "—"}
           </p>
           <p className="mt-1 text-xs text-gray-400">
-            نام و شماره تماس در نسخه بعد قابل ویرایش می‌شود.
+            Name and phone number will be editable in the next version.
           </p>
         </div>
 
         <div className="card animate-fade-up d2">
-          <h3 className="mb-2 font-bold text-gray-800">واحد پول</h3>
-          <p className="text-sm text-gray-600">تومان</p>
+          <h3 className="mb-2 font-bold text-gray-800">Currency</h3>
+          <p className="text-sm text-gray-600">Toman</p>
           <p className="mt-1 text-xs text-gray-400">
-            همه قیمت‌ها و بودجه‌ها به تومان ثبت و نمایش داده می‌شوند.
+            All prices and budgets are stored and displayed in Toman.
           </p>
         </div>
 
         <div className="card animate-fade-up d3">
           <div className="mb-2 flex items-center gap-2">
-            <h3 className="font-bold text-gray-800">تحلیل هوشمند</h3>
+            <h3 className="font-bold text-gray-800">AI Insight</h3>
             <span
               className={`badge ${
                 aiOn ? "bg-emerald-50 text-emerald-600" : "bg-gray-100 text-gray-400"
               }`}
             >
-              {aiOn ? "فعال" : "غیرفعال"}
+              {aiOn ? "Enabled" : "Disabled"}
             </span>
           </div>
 
           {aiOn ? (
             <p className="mt-2 text-xs leading-6 text-gray-500">
-              برای هر پرونده گوشه‌ای با عنوان «اصل داستان این معامله» باز می‌شود؛
-              در چند جمله می‌گوید مشتری کجای مسیر است، چرا این امتیاز را دارد،
-              خطر یا فرصت اصلی کجاست و قدم بعدی چیست.
+              For every deal, a panel titled “The story behind this deal” opens up. In a few
+              sentences it explains where the customer stands, why they have this score,
+              what the main risk or opportunity is, and what the next step should be.
             </p>
           ) : (
             <p className="mt-2 text-xs leading-6 text-gray-500">
-              این بخش در نسخه‌ای که در اختیار توست هنوز فعال نشده است.
-              برای فعال‌سازی با تیم پشتیبانی هماهنگ کن؛ بقیه امور اپ بدون آن کامل کار می‌کند.
+              This feature isn&apos;t enabled in the version you&apos;re using.
+              Coordinate with the support team to activate it; the rest of the app works fully without it.
             </p>
           )}
         </div>
 
         <div className="card animate-fade-up d4 border-amber-200/70 bg-amber-50/70 text-xs leading-6 text-amber-800">
-          این محصول «کمک‌یار تصمیم‌گیری» است و تضمینی برای بسته‌شدن معامله یا ارزش‌گذاری
-          کارشناسی ملک ارائه نمی‌دهد.
+          This product is a decision-support tool and does not guarantee closing a deal
+          or provide professional property appraisals.
         </div>
       </div>
     </AppShell>

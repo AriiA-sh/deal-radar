@@ -16,7 +16,7 @@ export default function SignOutButton({ className }: { className?: string }) {
       }}
     >
       <LogoutIcon className="h-4 w-4" />
-      خروج
+      Sign out
     </button>
   );
 }

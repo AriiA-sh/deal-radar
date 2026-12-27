@@ -1,93 +1,150 @@
-# دیل رادار 🎯
+# Deal Radar
 
-دستیار هوشمند بستن معامله برای مشاوران املاک — نسخه MVP
+Smart deal-closing assistant for real estate agents.
 
-به مشاور می‌گوید امروز روی کدام مشتری و کدام فایل کار کند، چرا و قدم بعدی چیست.
+**Live app:** <https://deal-radar-sooty.vercel.app>
 
-## معماری
+Deal Radar tells an agent **which customer and which listing to work on today, why, and what the next step is** — instead of leaving them to guess from a scattered CRM.
 
-| لایه | انتخاب |
+![Deal Radar Today dashboard](docs/screenshot.webp)
+
+## What it does
+
+- **Today dashboard** — closing soon, going cold, open objections, overdue follow-ups, and best listing matches in one prioritized feed.
+- **Explainable deal scores** — every customer gets a 0–100 score with weighted, human-readable reasons (recency, visits, budget fit, listing match, negotiation signal, follow-up health).
+- **Property matching** — ranks available listings for each customer with the reasons behind every match.
+- **Interaction logging** — calls, visits and messages update the deal stage, recalculate scores and surface the next best action.
+- **Optional AI layer** — Gemini extracts buying signals from notes and writes a plain-language "story behind this deal". Without an API key the app works fully; only the AI panel is hidden.
+- **Auth + isolation** — email/password auth through Supabase, cookie-based sessions, and Row Level Security so each agent only ever sees their own customers and listings.
+
+## Architecture
+
+| Layer | Choice |
 |---|---|
-| Frontend + Backend | Next.js 15 (App Router) + TypeScript |
-| Database / Auth | Supabase (Postgres + Row Level Security) |
-| AI | Gemini API (فقط برای تفسیر notes؛ قابل تعویض) |
-| Style | Tailwind CSS v4، فارسی RTL |
+| Frontend + backend | Next.js 15 (App Router) + TypeScript |
+| Database / auth | Supabase (Postgres + Row Level Security) |
+| AI (optional) | Google Gemini API — server-side only, swappable |
+| Styling | Tailwind CSS v4, Inter, English LTR |
 
-## راه‌اندازی سریع
+## Quick start
 
-### ۱. نصب پکیج‌ها
+### 1. Install packages
+
 ```bash
 npm install
 ```
 
-### ۲. تنظیم متغیرهای محیطی
-فایل `.env.local` بساز (بر اساس `.env.example`):
-```
+### 2. Configure environment variables
+
+Create `.env.local` from `.env.example`:
+
+```bash
 NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
-SUPABASE_SERVICE_ROLE_KEY=eyJ...
-GEMINI_API_KEY=AIza...
+SUPABASE_SERVICE_ROLE_KEY=eyJ...   # seed script only — never expose to the browser
+GEMINI_API_KEY=AIza...              # optional
 GEMINI_MODEL=gemini-2.0-flash
 ```
-این مقادیر را از: Supabase Dashboard → Project Settings → API و Google AI Studio → API Keys بگیر.
-کلیدها را در ریپو commit نکن.
 
-### ۳. ساخت جدول‌های دیتابیس
-در Supabase Dashboard → SQL Editor، محتوای `supabase/migrations/0001_init.sql` را اجرا کن.
+Get the Supabase values from **Supabase Dashboard → Project Settings → API** and a free Gemini key from [Google AI Studio](https://aistudio.google.com/apikey). Never commit keys.
 
-### ۴. اجرا
+### 3. Create the database tables
+
+Run [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql) in the Supabase Dashboard → SQL Editor. It creates the tables, RLS policies and the new-user trigger.
+
+### 4. Run
+
 ```bash
 npm run dev
 ```
-سپس `http://localhost:3000` — اول ثبت‌نام کن.
 
-### ۵. داده نمونه (اختیاری)
+Open `http://localhost:3000`, sign up, and you are in.
+
+### 5. Sample data (optional)
+
 ```bash
-node scripts/seed.mjs
+npm run seed
 ```
 
-## تست‌ها
+The seed script uses `SUPABASE_SERVICE_ROLE_KEY` to create a demo account with customers, properties and interactions so the dashboard is not empty. It never runs in the browser.
+
+## Tests & quality checks
+
 ```bash
-npm test          # تست واحد scoring
-npm run typecheck # بررسی تایپ
-npm run build     # بیلد production
+npm test           # scoring + AI unit tests (Vitest)
+npm run typecheck  # TypeScript
+npm run lint       # ESLint (Next.js config)
+npm run build      # production build
 ```
 
-## منطق امتیازدهی (نسخه اول)
+Current coverage: 23 unit tests across deal scoring, property matching, next-action logic and the Gemini prompt/parsing layer. Every Gemini call is mocked in tests — no network or real key needed.
 
-Deal Score — وزن‌ها طبق سند:
-- تازگی تعامل ۲۰٪ | بازدید انجام‌شده ۲۰٪ | تناسب بودجه ۱۵٪ | تطابق بهترین فایل ۱۵٪ | سیگنال مذاکره ۱۵٪ | سلامت پیگیری ۱۵٪
+## Scoring logic (v1)
 
-همه محاسبات deterministic و قابل توضیح هستند؛ LLM فقط یادداشت‌ها را تفسیر می‌کند
-(sentiment، objection، buying_signal، next_action). اگر کلید AI تنظیم نشده باشد،
-سیستم بدون آن هم کامل کار می‌کند.
+Deal Score weights:
 
-## صفحات
+| Factor | Weight |
+|---|---|
+| Recency of interaction | 20% |
+| Completed visit | 20% |
+| Budget fit | 15% |
+| Best listing match | 15% |
+| Negotiation signal | 15% |
+| Follow-up health | 15% |
 
-- `/dashboard` — صفحه «امروز»: کارت‌های 🔥 نزدیک به بستن، ⚠️ در حال سوختن، 🏠 فایل مناسب، 💬 اعتراض باز، ⏰ پیگیری عقب‌افتاده
-- `/customers` — لیست + فیلتر + فرم ثبت مشتری
-- `/customers/[id]` — امتیاز با دلیل، فایل‌های پیشنهادی، فرم تعامل، تاریخچه
-- `/properties` — لیست + فرم ثبت فایل
-- `/properties/[id]` — مشخصات، مشتری‌های مناسب، بازخوردها
-- `/settings` — وضعیت AI و پروفایل
+All calculations are deterministic and explainable. The LLM only interprets free-text notes (sentiment, objection, buying signal, next step) and narrates the deal; it never changes the math.
 
-## API ها
+## Pages
+
+- `/login` — sign in / sign up
+- `/dashboard` — Today view: Closing soon, Going cold, Open objection, Overdue follow-up, Best listing match
+- `/customers` — list, filters, new-customer form
+- `/customers/[id]` — score breakdown, suggested listings, interaction form, AI insight, history
+- `/properties` — list + new-listing form
+- `/properties/[id]` — details, matching customers, feedback
+- `/settings` — AI status and profile
+
+## API
+
+All routes require an authenticated session.
 
 ```
-GET/POST   /api/customers
-GET/PATCH/DELETE /api/customers/:id
-GET/POST   /api/properties
-GET/PATCH/DELETE /api/properties/:id
-POST       /api/interactions        ← score + stage + AI extraction خودکار انجام می‌دهد
-GET        /api/score/customer/:id
-GET        /api/match/customer/:id
-GET        /api/today
+GET/POST                /api/customers
+GET/PATCH/DELETE        /api/customers/:id
+GET/POST                /api/properties
+GET/PATCH/DELETE        /api/properties/:id
+POST                    /api/interactions        # updates stage + score, runs AI extraction
+GET                     /api/score/customer/:id
+GET                     /api/match/customer/:id
+GET                     /api/today
+GET                     /api/ai/insight?customer_id=:id
 ```
 
-## امنیت
+## Security
 
-- RLS روی همه جدول‌ها: هر کاربر فقط داده خودش را می‌بیند
-- کلید Gemini فقط server-side استفاده می‌شود (هرگز در bundle کلاینت نیست)
-- محصول «کمک‌یار تصمیم‌گیری» است، نه تضمین معامله یا کارشناسی قیمت
-"# deal-radar" 
-"# deal-radar" 
+- RLS on every table: each user only sees rows they own.
+- Every API route verifies the Supabase session server-side.
+- `GEMINI_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are read only in server code and never appear in the client bundle.
+- AI output is treated as untrusted text and only rendered as plain text.
+- This product is a decision-support aid, not a guarantee of closing a deal or a property appraisal.
+
+## Project structure
+
+```
+app/            pages, layouts, API routes
+components/     UI (dashboard cards, forms, AI insight, layout shell)
+lib/            scoring, AI provider, validation schemas, formatting, Supabase clients
+supabase/       SQL migration with tables, RLS policies and triggers
+tests/          Vitest unit tests
+scripts/        seed script
+docs/           README media
+public/og.png   social share image
+```
+
+## Deployment
+
+The app is deployed on Vercel from this repository. Set the environment variables above in **Vercel → Project Settings → Environment Variables**, and configure the deployment URL in **Supabase → Authentication → URL Configuration** as a redirect/site URL.
+
+## License
+
+[MIT](LICENSE) © 2026 Aria Shabani

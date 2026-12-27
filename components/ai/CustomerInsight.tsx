@@ -28,9 +28,9 @@ export default function CustomerInsight({
       if (!mountedRef.current) return;
       if (!data.enabled) setState({ kind: "disabled" });
       else if (data.insight) setState({ kind: "done", text: data.insight });
-      else setState({ kind: "error", text: data.error ?? "پاسخ ناموفق بود" });
+      else setState({ kind: "error", text: data.error ?? "No response" });
     } catch {
-      if (mountedRef.current) setState({ kind: "error", text: "ارتباط برقرار نشد" });
+      if (mountedRef.current) setState({ kind: "error", text: "Couldn't reach the service" });
     }
   }, [customerId]);
 
@@ -50,17 +50,17 @@ export default function CustomerInsight({
           <SparkleIcon className="h-5 w-5 text-white" />
         </div>
         <div className="flex-1">
-          <h3 className="font-bold text-gray-800">اصل داستان این معامله</h3>
-          <p className="text-[10px] text-gray-400">تحلیل هوشمند از روی امتیاز و تعامل‌ها</p>
+          <h3 className="font-bold text-gray-800">The story behind this deal</h3>
+          <p className="text-[10px] text-gray-400">Insight generated from score & interactions</p>
         </div>
         {state.kind === "done" && (
           <button
             type="button"
             onClick={load}
             className="rounded-xl border border-gray-200 px-2.5 py-1.5 text-[11px] text-gray-500 transition-all hover:border-indigo-200 hover:text-indigo-600"
-            title="تازه‌سازی تحلیل"
+            title="Refresh insight"
           >
-            ↻ تازه‌سازی
+            ↻ Refresh
           </button>
         )}
       </div>
@@ -76,21 +76,21 @@ export default function CustomerInsight({
       {state.kind === "disabled" && (
         <div className="flex items-start gap-3 rounded-xl bg-gray-50 p-3.5">
           <p className="text-xs leading-6 text-gray-500">
-            این بخش هنوز برای شما فعال نشده است؛ برای فعال‌شدن با تیم پشتیبانی هماهنگ کنید.
-            وضعیت را می‌توانید در صفحه{' '}
+            This feature isn&apos;t enabled for your account yet; reach out to the support team to activate it.
+            You can check its status on the{' '}
             <Link href="/settings" className="font-bold text-indigo-600 underline decoration-indigo-200 underline-offset-2">
-              تنظیمات
+              Settings
             </Link>{' '}
-            ببینید.
+            page.
           </p>
         </div>
       )}
 
       {state.kind === "error" && (
         <div className="flex items-center justify-between gap-3 rounded-xl bg-rose-50 p-3.5">
-          <p className="text-xs text-rose-600">تحلیل در دسترس نیست: {state.text}</p>
+          <p className="text-xs text-rose-600">Insight unavailable: {state.text}</p>
           <button type="button" onClick={load} className="btn-ghost text-[11px]">
-            دوباره تلاش کن
+            Try again
           </button>
         </div>
       )}
@@ -100,7 +100,7 @@ export default function CustomerInsight({
           <p className="text-sm leading-7 text-gray-600">{state.text}</p>
           <p className="mt-3 flex items-center gap-1.5 text-[10px] text-gray-300">
             <SparkleIcon className="h-3 w-3" />
-            امتیاز فعلی: {score.toLocaleString("fa-IR")} — با هوش مصنوعی تولید شد
+            Current score: {score.toLocaleString("en-US")} — generated with AI
           </p>
         </>
       )}

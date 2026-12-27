@@ -12,14 +12,14 @@ export function buildTodayFeed(computations: ScoreComputation[]): TodayCard[] {
     const { customer, deal } = c;
     const followUp = deal.factors.find((f) => f.key === "followup_health");
 
-    // 🔥 معامله‌های نزدیک به بستن
+    // 🔥 deals close to closing
     if (
       deal.score >= NEAR_CLOSING_MIN &&
       ["negotiation", "visited", "waiting"].includes(customer.deal_stage)
     ) {
       cards.push({
         kind: "near_closing",
-        title: `${customer.name} — معامله داغ`,
+        title: `${customer.name} — Hot deal`,
         customer_id: customer.id,
         intensity: deal.score,
         reasons: factorsTop(deal.factors),
@@ -27,7 +27,7 @@ export function buildTodayFeed(computations: ScoreComputation[]): TodayCard[] {
       });
     }
 
-    // ⚠️ مشتری‌های در حال سوختن
+    // ⚠️ customers going cold
     const daysIdle = daysSince(customer.last_interaction_at);
     if (
       followUp &&
@@ -37,26 +37,26 @@ export function buildTodayFeed(computations: ScoreComputation[]): TodayCard[] {
     ) {
       cards.push({
         kind: "burning",
-        title: `${customer.name} — در حال سوختن`,
+        title: `${customer.name} — Going cold`,
         customer_id: customer.id,
         intensity: Math.round((1 - followUp.value) * 100),
         reasons: [
-          `آخرین تعامل ${daysIdle} روز پیش`,
+          `Last interaction ${daysIdle} days ago`,
           ...factorsTop(deal.factors),
         ],
-        next_action: "یک تماس کوتاه برای زنده نگه‌داشتن ارتباط",
+        next_action: "A quick call to keep the relationship warm",
       });
     }
 
-    // 💬 اعتراض باز
+    // 💬 open objection
     const objection = findOpenObjection(c);
     if (objection) cards.push(objection);
   }
 
-  // 🏠 فایل‌هایی که مشتری مناسب دارند
+  // 🏠 listings with suitable customers
   cards.push(...collectHotProperties(computations));
 
-  // ⏰ پیگیری‌های عقب‌افتاده
+  // ⏰ overdue follow-ups
   const burningIds = new Set(
     cards.filter((c) => c.kind === "burning").map((c) => c.customer_id)
   );
@@ -66,10 +66,10 @@ export function buildTodayFeed(computations: ScoreComputation[]): TodayCard[] {
     if (Number.isFinite(d) && d >= 14 && c.customer.deal_stage !== "won") {
       cards.push({
         kind: "overdue_followup",
-        title: `${c.customer.name} — پیگیری عقب‌افتاده`,
+        title: `${c.customer.name} — Overdue follow-up`,
         customer_id: c.customer.id,
         intensity: d,
-        reasons: [`${d} روز بدون هیچ تعاملی`],
+        reasons: [`${d} days with no interaction`],
         next_action: c.deal.next_action,
       });
     }
@@ -111,16 +111,16 @@ function findOpenObjection(c: ScoreComputation): TodayCard | null {
     if (!resolved) {
       return {
         kind: "open_objection",
-        title: `${c.customer.name} — اعتراض باز (${OBJECTION_LABELS[i.objection]})`,
+        title: `${c.customer.name} — Open objection (${OBJECTION_LABELS[i.objection]})`,
         customer_id: c.customer.id,
         intensity: 70 + idx * 2,
         reasons: [
-          i.notes ? `یادداشت: ${i.notes.slice(0, 80)}` : `اعتراض: ${OBJECTION_LABELS[i.objection]}`,
+          i.notes ? `Note: ${i.notes.slice(0, 80)}` : `Objection: ${OBJECTION_LABELS[i.objection]}`,
         ],
         next_action:
           i.objection === "price"
-            ? "گزینه جایگزین در بودجه یا مذاکره قیمت آماده کن"
-            : "اعتراض را در تماس بعدی مستقیم حل کن",
+            ? "Prepare an alternative within budget or negotiate on price"
+            : "Address the objection directly in the next call",
       };
     }
   }
@@ -141,7 +141,7 @@ function collectHotProperties(computations: ScoreComputation[]): TodayCard[] {
           name: c.customer.name,
           score: m.score,
           reasons: m.reasons.filter((r) => r.value >= 1).map((r) => r.detail),
-          next_action: `پیشنهاد این فایل به ${c.customer.name}`,
+          next_action: `Offer this listing to ${c.customer.name}`,
         });
       }
     }
@@ -151,10 +151,10 @@ function collectHotProperties(computations: ScoreComputation[]): TodayCard[] {
     .slice(0, 4)
     .map(([propertyId, info]) => ({
       kind: "hot_property" as const,
-      title: `فایل مناسب دارد: ${info.name}`,
+      title: `Has a matching listing: ${info.name}`,
       property_id: propertyId,
       intensity: info.score,
-      reasons: info.reasons.length ? info.reasons : ["تطابق کلی بالا"],
+      reasons: info.reasons.length ? info.reasons : ["Strong overall match"],
       next_action: info.next_action,
     }));
 }

@@ -18,18 +18,18 @@ function mockGemini(text: string, ok = true, status = 200) {
 
 function sampleContext(): DealInsightContext {
   return {
-    customerName: "آقای محمدی",
+    customerName: "Mr. Mohammadi",
     stage: "visited",
-    stageLabel: "بازدید",
+    stageLabel: "Visited",
     score: 70,
-    nextAction: "پیگیری و دعوت به مذاکره",
-    strongestFactor: "بازدید انجام‌شده — ۱ بازدید انجام شده",
-    weakestFactor: "سلامت پیگیری — ۱۵ روز بدون پیگیری",
-    bestMatch: "تطابق ۹۰٪ — سعادت‌آباد ۸۵ متری",
-    lastInteractionLabel: "۲ روز پیش",
+    nextAction: "Follow up and move into negotiation",
+    strongestFactor: "Visit completed — 1 visit completed",
+    weakestFactor: "Follow-up health — 15 days without follow-up",
+    bestMatch: "90% match — Saadat Abad 85 m2",
+    lastInteractionLabel: "2 days ago",
     interactions: [
-      { typeLabel: "بازدید", outcomeLabel: "مثبت", objectionLabel: "قیمت", notes: "از فایل راضی بود ولی روی قیمت چانه می‌زند", buyingSignal: 0.8 },
-      { typeLabel: "تماس", outcomeLabel: "بی‌طرف", objectionLabel: "ندارد", notes: "نیازسنجی اولیه" },
+      { typeLabel: "Visit", outcomeLabel: "Positive", objectionLabel: "Price", notes: "They liked the listing but keep bargaining on price", buyingSignal: 0.8 },
+      { typeLabel: "Call", outcomeLabel: "Neutral", objectionLabel: "None", notes: "Initial needs assessment" },
     ],
   };
 }
@@ -52,19 +52,19 @@ describe("extractSignals", () => {
   it("parses JSON wrapped in code fences", async () => {
     process.env.GEMINI_API_KEY = "AIza-test";
     mockGemini(
-      '```json\n{"sentiment":"positive","objection":"price","buying_signal":0.85,"next_action":"پیشنهاد تخفیف","confidence":0.9}\n```'
+      '```json\n{"sentiment":"positive","objection":"price","buying_signal":0.85,"next_action":"Offer a discount","confidence":0.9}\n```'
     );
-    const signals = await createGeminiProvider().extractSignals("یادداشت", "زمینه");
+    const signals = await createGeminiProvider().extractSignals("Note", "Context");
     expect(signals.sentiment).toBe("positive");
     expect(signals.objection).toBe("price");
     expect(signals.buying_signal).toBe(0.85);
-    expect(signals.next_action).toContain("تخفیف");
+    expect(signals.next_action).toContain("discount");
     expect(signals.confidence).toBe(0.9);
   });
 
   it("falls back to defaults on invalid JSON", async () => {
     process.env.GEMINI_API_KEY = "AIza-test";
-    mockGemini("نه، JSON نبود");
+    mockGemini("That was not JSON");
     const signals = await createGeminiProvider().extractSignals("x", "y");
     expect(signals.buying_signal).toBe(0);
     expect(signals.objection).toBe("none");
@@ -90,10 +90,10 @@ describe("extractSignals", () => {
 });
 
 describe("explainDeal", () => {
-  it("returns the Persian narrative trimmed", async () => {
+  it("returns the English narrative trimmed", async () => {
     process.env.GEMINI_API_KEY = "AIza-test";
     const text =
-      "آقای محمدی بعد از بازدید از فایل سعادت‌آباد خیلی نزدیک به تصمیم است؛ تنها مانع قیمت است. با یک پیشنهاد مذاکره کوچک می‌توان همین هفته به مرحله رزرو رسید.";
+      "After visiting the Saadat Abad listing, Mr. Mohammadi is close to a decision; the only obstacle is price. A small negotiated concession could move this deal to the reserved stage as early as this week.";
     mockGemini(text);
     const result = await createGeminiProvider().explainDeal(sampleContext());
     expect(result).toBe(text);
@@ -101,9 +101,9 @@ describe("explainDeal", () => {
 
   it("strips surrounding code fences if present", async () => {
     process.env.GEMINI_API_KEY = "AIza-test";
-    mockGemini("```text\nاین تحلیل نمونه است.\n```");
+    mockGemini("```text\nThis is a sample analysis.\n```");
     const result = await createGeminiProvider().explainDeal(sampleContext());
-    expect(result).toBe("این تحلیل نمونه است.");
+    expect(result).toBe("This is a sample analysis.");
   });
 
   it("returns empty string when the API is not reachable", async () => {

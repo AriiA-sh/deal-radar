@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   let aiSignals: AiSignals | null = null;
   if (isAiEnabled() && input.notes.length >= 10) {
     const provider = createGeminiProvider();
-    const context = `مشتری: ${customer.name}، مرحله: ${customer.deal_stage}`;
+    const context = `Customer: ${customer.name}, stage: ${customer.deal_stage}`;
     aiSignals = await provider.extractSignals(input.notes, context);
   }
 
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
   if (error)
     return NextResponse.json({ error: error.message }, { status: 500 });
 
-  // به‌روزرسانی مرحله بر اساس نوع تعامل
+  // Update stage based on interaction type
   let nextStage = customer.deal_stage;
   if (input.type === "visit") {
     if (["new_lead", "needs_assessment", "file_proposed"].includes(customer.deal_stage))
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
   if (aiSignals && aiSignals.objection === "price" && nextStage === "visited")
     nextStage = "negotiation";
 
-  // محاسبه مجدد Deal Score
+  // Recompute Deal Score
   const [propsRes, interactionsRes] = await Promise.all([
     supabase.from("properties").select("*").in("status", ["available", "reserved"]),
     supabase

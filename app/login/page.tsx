@@ -134,7 +134,7 @@ export default function LoginPage() {
     const parsed = loginSchema.safeParse({ email, password, name: name || undefined, mode });
     if (!parsed.success) {
       setLoading(false);
-      setError("ایمیل یا رمز عبور معتبر نیست");
+      setError("Invalid email or password");
       return;
     }
 
@@ -156,12 +156,12 @@ export default function LoginPage() {
           router.replace("/dashboard");
           router.refresh();
         } else {
-          setSuccess("حساب ساخته شد! اگر تأیید ایمیل فعال است، ایمیلت را چک کن و بعد وارد شو.");
+          setSuccess("Account created! If email confirmation is enabled, check your inbox and then sign in.");
           setMode("login");
         }
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "خطایی رخ داد");
+      setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
       setLoading(false);
     }
@@ -182,16 +182,16 @@ export default function LoginPage() {
         <section className="login-form-side">
           <div className="mb-7 flex flex-col items-center gap-1 lg:hidden">
             <RadarMark />
-            <h1 className="login-app-name">دیل رادار</h1>
-            <p className="login-tagline">دستیار هوشمند بستن معامله برای مشاوران املاک</p>
+            <h1 className="login-app-name">Deal Radar</h1>
+            <p className="login-tagline">The smart deal-closing assistant for real estate agents</p>
           </div>
 
           <div className="login-card">
             <div className="login-logo-row">
               <RadarMark />
               <div>
-                <p className="login-app-name">دیل رادار</p>
-                <p className="login-tagline">دستیار بستن معامله</p>
+                <p className="login-app-name">Deal Radar</p>
+                <p className="login-tagline">Deal closing assistant</p>
               </div>
             </div>
 
@@ -199,7 +199,7 @@ export default function LoginPage() {
               {mode === "signup" && (
                 <div>
                   <label className="label" htmlFor="name">
-                    نام
+                    Name
                   </label>
                   <div className="login-field">
                     <span className="login-field-icon">
@@ -210,7 +210,7 @@ export default function LoginPage() {
                       className="input"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="نام شما"
+                      placeholder="Your name"
                     />
                   </div>
                 </div>
@@ -218,7 +218,7 @@ export default function LoginPage() {
 
               <div>
                 <label className="label" htmlFor="email">
-                  ایمیل
+                  Email
                 </label>
                 <div className="login-field">
                   <span className="login-field-icon">
@@ -239,7 +239,7 @@ export default function LoginPage() {
 
               <div>
                 <label className="label" htmlFor="password">
-                  رمز عبور
+                  Password
                 </label>
                 <div className="login-field">
                   <span className="login-field-icon">
@@ -266,7 +266,7 @@ export default function LoginPage() {
                   <span className="login-spinner" aria-hidden="true" />
                 ) : (
                   <>
-                    {mode === "login" ? "ورود" : "ثبت‌نام"}
+                    {mode === "login" ? "Sign in" : "Sign up"}
                     <ArrowIcon />
                   </>
                 )}
@@ -275,37 +275,37 @@ export default function LoginPage() {
 
             {!success && (
               <button type="button" className="login-toggle" onClick={toggleMode}>
-                {mode === "login" ? "حساب نداری؟ ثبت‌نام کن" : "حساب داری؟ وارد شو"}
+                {mode === "login" ? "Don't have an account? Sign up" : "Have an account? Sign in"}
               </button>
             )}
           </div>
 
-          <p className="login-trust">اطلاعات شما نزد ما محرمانه و امن است</p>
+          <p className="login-trust">Your information stays private and secure with us</p>
         </section>
 
         <aside className="login-showcase hidden lg:flex">
           <div className="showcase-inner">
             <span className="login-eyebrow">
               <span className="dot" />
-              دستیار هوشمند مشاوران املاک
+              The smart assistant for real estate agents
             </span>
 
             <RadarVisual />
 
             <div className="login-showcase-copy">
               <h1 className="login-h1">
-                معامله‌ات را مثل <span className="grad">رادار</span> ببین
+                See every deal like a <span className="grad">radar</span>
               </h1>
               <p className="login-lead">
-                نمره هوشمند هر مشتری و هر ملک را قبل از گفتگو می‌بینی؛ طوری وارد مذاکره می‌شوی که
-                دقیقاً بدانی کجا ایستاده‌ای.
+                See a smart score for every customer and property before you speak, so you enter
+                each negotiation knowing exactly where you stand.
               </p>
             </div>
 
             <div className="login-chips">
-              <span className="chip">🚀 امتیاز هوشمند مشتری و ملک</span>
-              <span className="chip">🤖 اصل داستان با هوش مصنوعی</span>
-              <span className="chip">🎯 پیگیری قدم‌به‌قدم تا قرارداد</span>
+              <span className="chip">🚀 Smart scores for customers & properties</span>
+              <span className="chip">🤖 AI tells the story behind the deal</span>
+              <span className="chip">🎯 Step-by-step follow-up to the signing</span>
             </div>
           </div>
         </aside>

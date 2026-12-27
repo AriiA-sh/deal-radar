@@ -19,14 +19,20 @@ interface DealScoreInput {
   now?: Date;
 }
 
+function recencyLabel(days: number): string {
+  if (days <= 0) return "today";
+  if (days === 1) return "yesterday";
+  return `${days} days ago`;
+}
+
 function recencyValue(lastInteractionAt: string | null, now: Date): [number, string] {
-  if (!lastInteractionAt) return [0, "هیچ تعاملی ثبت نشده"];
+  if (!lastInteractionAt) return [0, "No interactions logged"];
   const days = daysSince(lastInteractionAt, now);
-  if (days <= 2) return [1, `تعامل ${days} روز پیش`];
-  if (days <= 7) return [0.8, `تعامل ${days} روز پیش`];
-  if (days <= 14) return [0.6, `تعامل ${days} روز پیش`];
-  if (days <= 30) return [0.3, `تعامل ${days} روز پیش؛ در حال سرد شدن`];
-  return [0.05, `آخرین تعامل ${days} روز پیش`];
+  if (days <= 2) return [1, `Interaction ${recencyLabel(days)}`];
+  if (days <= 7) return [0.8, `Interaction ${recencyLabel(days)}`];
+  if (days <= 14) return [0.6, `Interaction ${recencyLabel(days)}`];
+  if (days <= 30) return [0.3, `Interaction ${recencyLabel(days)}; going cold`];
+  return [0.05, `Last interaction ${days} days ago`];
 }
 
 function visitValue(
@@ -36,23 +42,23 @@ function visitValue(
   if (visits.length > 0)
     return [
       visits.some((v) => v.outcome !== "negative") ? 1 : 0.5,
-      `${visits.length} بازدید انجام شده`,
+      `${visits.length} visit${visits.length === 1 ? "" : "s"} completed`,
     ];
-  if (interactions.length > 0) return [0.4, "فقط تماس/پیام؛ هنوز بازدید نشده"];
-  return [0, "بدون بازدید"];
+  if (interactions.length > 0) return [0.4, "Only calls/messages; no visit yet"];
+  return [0, "No visits"];
 }
 
 function budgetFitValue(matches: MatchScoreResult[] | undefined): [number, string] {
-  if (!matches || matches.length === 0) return [0.3, "فایل مناسبی برای مقایسه بودجه ثبت نشده"];
+  if (!matches || matches.length === 0) return [0.3, "No suitable listing logged to compare budgets"];
   const best = matches[0];
   const budgetReason = best.reasons.find((r) => r.key === "budget");
   return [budgetReason?.value ?? 0.3, budgetReason?.detail ?? ""];
 }
 
 function propertyFitValue(matches: MatchScoreResult[] | undefined): [number, string] {
-  if (!matches || matches.length === 0) return [0.3, "فایلی برای تطبیق وجود ندارد"];
+  if (!matches || matches.length === 0) return [0.3, "No listing available to match"];
   const best = matches[0];
-  return [best.score / 100, `بهترین تطابق فایل: ${best.score}٪`];
+  return [best.score / 100, `Best listing match: ${best.score}%`];
 }
 
 function negotiationValue(
@@ -65,22 +71,22 @@ function negotiationValue(
   }
   if (input.customer.deal_stage === "negotiation") hits += 2;
   const value = Math.min(1, hits * 0.34);
-  if (value === 0) return [0, "نشانه مذاکره دیده نشد"];
-  return [value, value >= 1 ? "سیگنال قوی مذاکره/چانه‌زنی" : "نشانه‌های اولیه مذاکره"];
+  if (value === 0) return [0, "No negotiation signal detected"];
+  return [value, value >= 1 ? "Strong negotiation/bargaining signal" : "Early signs of negotiation"];
 }
 
 function followUpHealthValue(input: DealScoreInput, now: Date): [number, string] {
   const rule = STAGE_RULES[input.customer.deal_stage];
   if (!input.customer.last_interaction_at && !input.interactions.length)
-    return [0.3, "هنوز پیگیری اول انجام نشده"];
+    return [0.3, "Initial follow-up not done yet"];
   const last = input.interactions[0]?.created_at ?? input.customer.last_interaction_at;
-  if (!last) return [0.3, "تاریخ پیگیری مشخص نیست"];
+  if (!last) return [0.3, "Follow-up date is unclear"];
   const days = daysSince(last, now);
   const cadence = rule.cadenceDays;
-  if (days <= cadence) return [1, `پیگیری به‌روز (${days} از ${cadence} روز)`];
+  if (days <= cadence) return [1, `Follow-up on track (${days} of ${cadence} days)`];
   const overdueRatio = (days - cadence) / cadence;
   const v = Math.max(0, 1 - overdueRatio);
-  return [v, v > 0 ? `${days} روز بدون پیگیری` : `${days} روز بدون پیگیری؛ عقب‌افتاده`];
+  return [v, v > 0 ? `${days} days without follow-up` : `${days} days without follow-up; overdue`];
 }
 
 export function computeDealScore(input: DealScoreInput): DealScoreResult {
@@ -94,37 +100,37 @@ export function computeDealScore(input: DealScoreInput): DealScoreResult {
     [
       {
         key: "recency",
-        label: "تازگی تعامل",
+        label: "Recent activity",
         weight: 20,
         calc: () => recencyValue(input.customer.last_interaction_at, now),
       },
       {
         key: "visit",
-        label: "بازدید انجام‌شده",
+        label: "Visit completed",
         weight: 20,
         calc: () => visitValue(sortedInteractions),
       },
       {
         key: "budget_fit",
-        label: "تناسب بودجه",
+        label: "Budget fit",
         weight: 15,
         calc: () => budgetFitValue(withSorted.matches),
       },
       {
         key: "property_fit",
-        label: "تطابق بهترین فایل",
+        label: "Best listing match",
         weight: 15,
         calc: () => propertyFitValue(withSorted.matches),
       },
       {
         key: "negotiation",
-        label: "سیگنال مذاکره",
+        label: "Negotiation signal",
         weight: 15,
         calc: () => negotiationValue(withSorted),
       },
       {
         key: "followup_health",
-        label: "سلامت پیگیری",
+        label: "Follow-up health",
         weight: 15,
         calc: () => followUpHealthValue(withSorted, now),
       },
@@ -162,6 +168,6 @@ function suggestStage(current: DealStage, interactions: { type: string }[]): Dea
 function buildNextAction(stage: DealStage, factors: ScoreFactor[]): string {
   const base = STAGE_RULES[stage].nextAction;
   const followUp = factors.find((f) => f.key === "followup_health");
-  if (followUp && followUp.value < 0.4) return "پیگیری فوری؛ ارتباط بیش از حد طول کشیده";
+  if (followUp && followUp.value < 0.4) return "Follow up urgently; too much time has passed since last contact";
   return base;
 }

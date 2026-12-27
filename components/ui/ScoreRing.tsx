@@ -71,7 +71,7 @@ export default function ScoreRing({ score }: { score: number }) {
       </svg>
       <div className="score-ring-number" style={{ color }}>
         <span className="text-2xl font-extrabold" dir="ltr">
-          {display.toLocaleString("fa-IR")}
+          {display.toLocaleString("en-US")}
         </span>
         <span className="mt-0.5 text-[10px] font-medium text-gray-400">
           Deal Score

@@ -52,14 +52,14 @@ export default async function PropertyDetailPage({
         className="mb-5 inline-flex items-center gap-1.5 text-[11px] font-medium text-indigo-500 transition-colors hover:text-indigo-700 animate-fade-up"
       >
         <ArrowBackIcon className="h-3.5 w-3.5 rotate-180" />
-        بازگشت به فایل‌ها
+        Back to listings
       </Link>
 
       <div className="mb-6 flex flex-wrap items-start justify-between gap-6 animate-fade-up d1">
         <div>
           <h1 className="text-2xl font-extrabold text-gray-800">{property.title}</h1>
           <p className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-gray-500">
-            {[property.area, property.neighborhood].filter(Boolean).join(" / ") || "بدون منطقه"}
+            {[property.area, property.neighborhood].filter(Boolean).join(" / ") || "No area"}
             <span className="text-gray-300">|</span>
             <span className="badge bg-emerald-50 text-emerald-600">
               {STATUS_LABELS[property.status]}
@@ -73,41 +73,41 @@ export default async function PropertyDetailPage({
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card animate-fade-up d2">
-          <h3 className="mb-4 font-bold text-gray-800">مشخصات</h3>
+          <h3 className="mb-4 font-bold text-gray-800">Details</h3>
           <div className="grid grid-cols-2 gap-2.5 text-sm text-gray-600">
             <div className="rounded-xl bg-gray-50 px-3 py-2.5">
-              <p className="text-[10px] text-gray-400">متراژ</p>
-              <p className="font-medium">{property.area_m2.toLocaleString("fa-IR")} متر</p>
+              <p className="text-[10px] text-gray-400">Area</p>
+              <p className="font-medium">{property.area_m2.toLocaleString("en-US")} m²</p>
             </div>
             <div className="rounded-xl bg-gray-50 px-3 py-2.5">
-              <p className="text-[10px] text-gray-400">اتاق</p>
-              <p className="font-medium">{property.bedrooms.toLocaleString("fa-IR")}</p>
+              <p className="text-[10px] text-gray-400">Bedrooms</p>
+              <p className="font-medium">{property.bedrooms.toLocaleString("en-US")}</p>
             </div>
             <div className="rounded-xl bg-gray-50 px-3 py-2.5">
-              <p className="text-[10px] text-gray-400">طبقه</p>
-              <p className="font-medium">{property.floor?.toLocaleString("fa-IR") ?? "—"}</p>
+              <p className="text-[10px] text-gray-400">Floor</p>
+              <p className="font-medium">{property.floor?.toLocaleString("en-US") ?? "—"}</p>
             </div>
             <div className="rounded-xl bg-gray-50 px-3 py-2.5">
-              <p className="text-[10px] text-gray-400">سن بنا</p>
-              <p className="font-medium">{property.age_years.toLocaleString("fa-IR")} سال</p>
+              <p className="text-[10px] text-gray-400">Building age</p>
+              <p className="font-medium">{property.age_years.toLocaleString("en-US")} years</p>
             </div>
             <div className="col-span-2 rounded-xl bg-gray-50 px-3 py-2.5">
-              <p className="text-[10px] text-gray-400">ویژگی‌ها</p>
+              <p className="text-[10px] text-gray-400">Features</p>
               <p className="mt-0.5 font-medium">
-                {property.features.length ? property.features.join("، ") : "—"}
-                {property.parking && <span className="ms-2">• پارکینگ</span>}
+                {property.features.length ? property.features.join(", ") : "—"}
+                {property.parking && <span className="ms-2">• Parking</span>}
               </p>
             </div>
             <p className="col-span-2 text-[11px] text-gray-300">
-              ثبت: {formatDate(property.created_at)}
+              Added: {formatDate(property.created_at)}
             </p>
           </div>
         </div>
 
         <div className="card animate-fade-up d3">
-          <h3 className="mb-4 font-bold text-gray-800">مشتری‌های مناسب</h3>
+          <h3 className="mb-4 font-bold text-gray-800">Matching customers</h3>
           {matches.length === 0 ? (
-            <p className="text-xs text-gray-400">هنوز مشتری ثبت نشده است.</p>
+            <p className="text-xs text-gray-400">No customers yet.</p>
           ) : (
             <div className="space-y-2">
               {matches.map(({ customer, match }) => (
@@ -129,7 +129,7 @@ export default async function PropertyDetailPage({
                             : "bg-gray-100 text-gray-500"
                       }`}
                     >
-                      {match.score.toLocaleString("fa-IR")}٪
+                      {match.score.toLocaleString("en-US")}%
                     </span>
                   </div>
                   <p className="mt-1 text-[11px] leading-4 text-gray-400">
@@ -146,10 +146,10 @@ export default async function PropertyDetailPage({
         </div>
 
         <div className="card lg:col-span-2 animate-fade-up d4">
-          <h3 className="mb-4 font-bold text-gray-800">بازخوردهای ثبت‌شده</h3>
+          <h3 className="mb-4 font-bold text-gray-800">Logged feedback</h3>
           {feedbacks.length === 0 ? (
             <p className="text-xs text-gray-400">
-              هنوز بازخوردی از بازدیدهای این فایل ثبت نشده است.
+              No feedback from viewings of this listing yet.
             </p>
           ) : (
             <div className="space-y-2">

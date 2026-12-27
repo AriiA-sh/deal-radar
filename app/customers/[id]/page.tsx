@@ -72,7 +72,7 @@ export default async function CustomerDetailPage({
         className="mb-5 inline-flex items-center gap-1.5 text-[11px] font-medium text-indigo-500 transition-colors hover:text-indigo-700 animate-fade-up"
       >
         <ArrowBackIcon className="h-3.5 w-3.5 rotate-180" />
-        بازگشت به مشتری‌ها
+        Back to customers
       </Link>
 
       <div className="mb-6 flex flex-wrap items-start gap-6 animate-fade-up d1">
@@ -100,14 +100,14 @@ export default async function CustomerDetailPage({
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        {/* تحلیل هوشمند: اصل داستان */}
+        {/* AI insight: story behind the deal */}
         <div className="lg:col-span-2">
           <CustomerInsight customerId={customer.id} score={deal.score} />
         </div>
 
-        {/* فاکتورهای امتیاز */}
+        {/* Score factors */}
         <div className="card animate-fade-up d2">
-          <h3 className="mb-4 font-bold text-gray-800">چرا این امتیاز؟</h3>
+          <h3 className="mb-4 font-bold text-gray-800">Why this score?</h3>
           <div className="space-y-3.5">
             {deal.factors.map((f, i) => (
               <div key={f.key}>
@@ -115,7 +115,7 @@ export default async function CustomerDetailPage({
                   <span className="font-medium text-gray-600">
                     {f.label}
                     <span className="ms-1 text-gray-300">
-                      ({f.weight.toLocaleString("fa-IR")}٪)
+                      ({f.weight.toLocaleString("en-US")}%)
                     </span>
                   </span>
                   <span className="text-gray-400">{f.detail}</span>
@@ -134,16 +134,16 @@ export default async function CustomerDetailPage({
           </div>
           <div className="mt-5 flex items-center gap-2 rounded-xl bg-indigo-50/80 px-3 py-2.5 text-xs font-medium text-indigo-600">
             <span className="text-sm">✨</span>
-            قدم بعدی پیشنهادی: {deal.next_action}
+            Recommended next step: {deal.next_action}
           </div>
         </div>
 
-        {/* فایل‌های پیشنهادی */}
+        {/* Suggested listings */}
         <div className="card animate-fade-up d3">
-          <h3 className="mb-4 font-bold text-gray-800">فایل‌های مناسب</h3>
+          <h3 className="mb-4 font-bold text-gray-800">Suggested listings</h3>
           {matches.length === 0 ? (
             <p className="text-xs text-gray-400">
-              فایلی برای تطبیق وجود ندارد؛ اول فایل ثبت کن.
+              No matching listings; add a listing first.
             </p>
           ) : (
             <div className="space-y-2">
@@ -168,7 +168,7 @@ export default async function CustomerDetailPage({
                               : "bg-gray-100 text-gray-500"
                         }`}
                       >
-                        {m.score.toLocaleString("fa-IR")}٪
+                        {m.score.toLocaleString("en-US")}%
                       </span>
                     </div>
                     <p className="mt-1 text-[11px] leading-4 text-gray-400">
@@ -185,7 +185,7 @@ export default async function CustomerDetailPage({
           )}
         </div>
 
-        {/* فرم تعامل */}
+        {/* Interaction form */}
         <div className="lg:col-span-2 animate-fade-up d4">
           <NewInteractionForm
             customerId={customer.id}
@@ -193,11 +193,11 @@ export default async function CustomerDetailPage({
           />
         </div>
 
-        {/* تاریخچه */}
+        {/* History */}
         <div className="card lg:col-span-2 animate-fade-up d5">
-          <h3 className="mb-4 font-bold text-gray-800">تاریخچه تعامل‌ها</h3>
+          <h3 className="mb-4 font-bold text-gray-800">Interaction history</h3>
           {interactions.length === 0 ? (
-            <p className="text-xs text-gray-400">هنوز تعاملی ثبت نشده است.</p>
+            <p className="text-xs text-gray-400">No interactions yet.</p>
           ) : (
             <div className="space-y-2.5">
               {interactions.map((i, idx) => {
@@ -217,7 +217,7 @@ export default async function CustomerDetailPage({
                       </span>
                       {i.objection !== "none" && (
                         <span className="badge bg-purple-50 text-purple-600">
-                          اعتراض: {OBJECTION_LABELS[i.objection]}
+                          Objection: {OBJECTION_LABELS[i.objection]}
                         </span>
                       )}
                       <span className="ms-auto text-gray-300">
@@ -229,7 +229,7 @@ export default async function CustomerDetailPage({
                     )}
                     {ai && ai.confidence > 0 && (
                       <div className="mt-2 rounded-lg bg-sky-50 px-3 py-2 text-[11px] text-sky-700">
-                        🤖 تحلیل هوشمند: سیگنال خرید {(ai.buying_signal * 100).toLocaleString("fa-IR")}٪
+                        🤖 AI insight: buying signal {(ai.buying_signal * 100).toLocaleString("en-US")}%
                         {ai.next_action && ` — ${ai.next_action}`}
                       </div>
                     )}
@@ -240,33 +240,33 @@ export default async function CustomerDetailPage({
           )}
         </div>
 
-        {/* نیازها */}
+        {/* Customer needs */}
         <div className="card lg:col-span-2 animate-fade-up d6">
-          <h3 className="mb-3 font-bold text-gray-800">نیازهای مشتری</h3>
+          <h3 className="mb-3 font-bold text-gray-800">Customer needs</h3>
           <div className="grid grid-cols-2 gap-2.5 text-sm text-gray-600 md:grid-cols-4">
             <div className="rounded-xl bg-gray-50 px-3 py-2.5">
-              <p className="text-[10px] text-gray-400">بودجه</p>
-              <p className="font-medium">{formatToman(customer.budget_min)} تا {formatToman(customer.budget_max)}</p>
+              <p className="text-[10px] text-gray-400">Budget</p>
+              <p className="font-medium">{formatToman(customer.budget_min)} to {formatToman(customer.budget_max)}</p>
             </div>
             <div className="rounded-xl bg-gray-50 px-3 py-2.5">
-              <p className="text-[10px] text-gray-400">منطقه‌ها</p>
-              <p className="font-medium">{customer.areas.length ? customer.areas.join("، ") : "—"}</p>
+              <p className="text-[10px] text-gray-400">Areas</p>
+              <p className="font-medium">{customer.areas.length ? customer.areas.join(", ") : "—"}</p>
             </div>
             <div className="rounded-xl bg-gray-50 px-3 py-2.5">
-              <p className="text-[10px] text-gray-400">متراژ حداقل</p>
-              <p className="font-medium">{customer.min_area_m2?.toLocaleString("fa-IR") ?? "—"} متر</p>
+              <p className="text-[10px] text-gray-400">Min area</p>
+              <p className="font-medium">{customer.min_area_m2?.toLocaleString("en-US") ?? "—"} m²</p>
             </div>
             <div className="rounded-xl bg-gray-50 px-3 py-2.5">
-              <p className="text-[10px] text-gray-400">اتاق</p>
-              <p className="font-medium">{customer.bedrooms?.toLocaleString("fa-IR") ?? "—"}</p>
+              <p className="text-[10px] text-gray-400">Bedrooms</p>
+              <p className="font-medium">{customer.bedrooms?.toLocaleString("en-US") ?? "—"}</p>
             </div>
             <div className="rounded-xl bg-gray-50 px-3 py-2.5">
-              <p className="text-[10px] text-gray-400">پارکینگ</p>
-              <p className="font-medium">{customer.parking_required ? "الزامی" : "مهم نیست"}</p>
+              <p className="text-[10px] text-gray-400">Parking</p>
+              <p className="font-medium">{customer.parking_required ? "Required" : "Not important"}</p>
             </div>
             <div className="col-span-2 rounded-xl bg-gray-50 px-3 py-2.5 md:col-span-2">
-              <p className="text-[10px] text-gray-400">الزامات</p>
-              <p className="font-medium">{customer.must_haves.length ? customer.must_haves.join("، ") : "—"}</p>
+              <p className="text-[10px] text-gray-400">Must-haves</p>
+              <p className="font-medium">{customer.must_haves.length ? customer.must_haves.join(", ") : "—"}</p>
             </div>
           </div>
         </div>

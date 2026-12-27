@@ -1,17 +1,17 @@
 export function formatToman(value: number): string {
   if (!value) return "—";
-  return `${value.toLocaleString("fa-IR")} تومان`;
+  return `${value.toLocaleString("en-US")} Toman`;
 }
 
 export function formatNumber(value: number | null | undefined): string {
   if (value === null || value === undefined) return "—";
-  return value.toLocaleString("fa-IR");
+  return value.toLocaleString("en-US");
 }
 
 export function formatDate(iso: string | null | undefined): string {
   if (!iso) return "—";
   try {
-    return new Date(iso).toLocaleDateString("fa-IR", {
+    return new Date(iso).toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
       day: "numeric",
@@ -22,11 +22,11 @@ export function formatDate(iso: string | null | undefined): string {
 }
 
 export function daysAgoLabel(iso: string | null | undefined): string {
-  if (!iso) return "بدون تعامل";
+  if (!iso) return "No interactions";
   const days = daysSince(iso);
-  if (days <= 0) return "امروز";
-  if (days === 1) return "دیروز";
-  return `${formatNumber(days)} روز پیش`;
+  if (days <= 0) return "Today";
+  if (days === 1) return "Yesterday";
+  return `${formatNumber(days)} days ago`;
 }
 
 export function daysSince(
@@ -38,47 +38,47 @@ export function daysSince(
 }
 
 export const STAGE_LABELS: Record<string, string> = {
-  new_lead: "لید جدید",
-  needs_assessment: "نیازسنجی",
-  file_proposed: "فایل پیشنهادشده",
-  visited: "بازدید",
-  negotiation: "مذاکره",
-  waiting: "منتظر مشتری/مالک",
-  won: "برنده",
-  lost: "باخته",
+  new_lead: "New lead",
+  needs_assessment: "Needs assessment",
+  file_proposed: "Listing proposed",
+  visited: "Visited",
+  negotiation: "Negotiation",
+  waiting: "Waiting",
+  won: "Won",
+  lost: "Lost",
 };
 
 export const OUTCOME_LABELS: Record<string, string> = {
-  positive: "مثبت",
-  neutral: "بی‌طرف",
-  negative: "منفی",
+  positive: "Positive",
+  neutral: "Neutral",
+  negative: "Negative",
 };
 
 export const TYPE_LABELS: Record<string, string> = {
-  call: "تماس",
-  visit: "بازدید",
-  meeting: "جلسه",
-  message: "پیام",
+  call: "Call",
+  visit: "Visit",
+  meeting: "Meeting",
+  message: "Message",
 };
 
 export const OBJECTION_LABELS: Record<string, string> = {
-  price: "قیمت",
-  location: "موقعیت",
-  condition: "وضعیت ملک",
-  legal: "حقوقی/سند",
-  other: "سایر",
-  none: "ندارد",
+  price: "Price",
+  location: "Location",
+  condition: "Condition",
+  legal: "Legal",
+  other: "Other",
+  none: "None",
 };
 
 export const STATUS_LABELS: Record<string, string> = {
-  available: "آزاد",
-  reserved: "رزرو",
-  sold: "فروخته‌شده",
-  rented: "اجاره‌داده‌شده",
-  inactive: "غیرفعال",
+  available: "Available",
+  reserved: "Reserved",
+  sold: "Sold",
+  rented: "Rented",
+  inactive: "Inactive",
 };
 
 export const INTENT_LABELS: Record<string, string> = {
-  buy: "خرید",
-  rent: "رهن و اجاره",
+  buy: "Buy",
+  rent: "Rent",
 };

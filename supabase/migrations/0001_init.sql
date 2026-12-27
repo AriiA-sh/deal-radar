@@ -144,7 +144,7 @@ create table if not exists public.score_snapshots (
 create index if not exists idx_snapshots_customer on public.score_snapshots(customer_id, created_at desc);
 
 -- ============================================================
--- Row Level Security: هر کاربر فقط داده خودش را می‌بیند
+-- Row Level Security: each user only sees their own data
 -- ============================================================
 alter table public.customers enable row level security;
 alter table public.properties enable row level security;

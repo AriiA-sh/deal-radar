@@ -36,15 +36,15 @@ export default function NewInteractionForm({
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error ?? "خطا");
+      if (!res.ok) throw new Error(data.error ?? "Error");
       const score = data.deal?.score;
       setMessage(
-        `ثبت شد. امتیاز جدید: ${score?.toLocaleString("fa-IR") ?? "—"} — قدم بعدی: ${data.deal?.next_action ?? ""}`
+        `Logged. New score: ${score?.toLocaleString("en-US") ?? "—"} — Next step: ${data.deal?.next_action ?? ""}`
       );
       (e.target as HTMLFormElement).reset();
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "خطا");
+      setError(err instanceof Error ? err.message : "Error");
     } finally {
       setLoading(false);
     }
@@ -55,27 +55,27 @@ export default function NewInteractionForm({
       onSubmit={handleSubmit}
       className="card animate-scale-in space-y-3.5 border-indigo-100"
     >
-      <h3 className="font-bold text-gray-800">تعامل جدید</h3>
+      <h3 className="font-bold text-gray-800">New interaction</h3>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <div>
-          <label className="label">نوع</label>
+          <label className="label">Type</label>
           <select name="type" className="input">
-            <option value="call">تماس</option>
-            <option value="visit">بازدید</option>
-            <option value="meeting">جلسه</option>
-            <option value="message">پیام</option>
+            <option value="call">Call</option>
+            <option value="visit">Visit</option>
+            <option value="meeting">Meeting</option>
+            <option value="message">Message</option>
           </select>
         </div>
         <div>
-          <label className="label">نتیجه</label>
+          <label className="label">Outcome</label>
           <select name="outcome" className="input">
-            <option value="positive">مثبت</option>
-            <option value="neutral">بی‌طرف</option>
-            <option value="negative">منفی</option>
+            <option value="positive">Positive</option>
+            <option value="neutral">Neutral</option>
+            <option value="negative">Negative</option>
           </select>
         </div>
         <div>
-          <label className="label">اعتراض اصلی</label>
+          <label className="label">Main objection</label>
           <select name="objection" className="input" defaultValue="none">
             {Object.entries(OBJECTION_LABELS).map(([k, v]) => (
               <option key={k} value={k}>
@@ -85,9 +85,9 @@ export default function NewInteractionForm({
           </select>
         </div>
         <div>
-          <label className="label">فایل مرتبط</label>
+          <label className="label">Related listing</label>
           <select name="property_id" className="input" defaultValue="">
-            <option value="">— بدون فایل —</option>
+            <option value="">— No listing —</option>
             {properties.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.title}
@@ -97,11 +97,11 @@ export default function NewInteractionForm({
         </div>
       </div>
       <div>
-        <label className="label">توضیح کوتاه (برای تحلیل هوشمند، حداقل چند کلمه)</label>
+        <label className="label">Short notes (a few words at least, for smart analysis)</label>
         <textarea
           name="notes"
           className="input min-h-20"
-          placeholder="مثلاً: بازدید انجام شد؛ از قیمت راضی بود ولی روی پیش‌پرداخت چانه می‌زند..."
+          placeholder="e.g. Visit completed; likes the price but will want to negotiate on the deposit..."
         />
       </div>
 
@@ -114,7 +114,7 @@ export default function NewInteractionForm({
       {error && <p className="login-error">{error}</p>}
 
       <button type="submit" className="btn-primary w-full" disabled={loading}>
-        {loading ? "در حال ثبت و تحلیل..." : "ثبت تعامل"}
+        {loading ? "Logging and analyzing..." : "Log interaction"}
       </button>
     </form>
   );

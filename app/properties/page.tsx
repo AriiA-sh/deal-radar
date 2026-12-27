@@ -27,9 +27,9 @@ export default async function PropertiesPage() {
     <AppShell active="/properties">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 animate-fade-up">
         <div>
-          <h1 className="text-2xl font-extrabold text-gray-800">فایل‌ها</h1>
+          <h1 className="text-2xl font-extrabold text-gray-800">Listings</h1>
           <p className="mt-1 text-[13px] text-gray-400">
-            {properties.length.toLocaleString("fa-IR")} فایل ثبت‌شده
+            {properties.length.toLocaleString("en-US")} listings
           </p>
         </div>
         <NewPropertyForm />
@@ -43,8 +43,8 @@ export default async function PropertiesPage() {
 
       {!error && properties.length === 0 && (
         <div className="card animate-scale-in border-dashed border-indigo-200 bg-indigo-50/40 text-center">
-          <p className="text-sm font-bold text-gray-700">هنوز فایلی ثبت نشده است.</p>
-          <p className="mt-1 text-xs text-gray-400">روی «فایل جدید» کلیک کن.</p>
+          <p className="text-sm font-bold text-gray-700">No listings yet.</p>
+          <p className="mt-1 text-xs text-gray-400">Click “New listing” to add one.</p>
         </div>
       )}
 
@@ -64,25 +64,25 @@ export default async function PropertiesPage() {
                 </span>
               </p>
               <p className="mt-1.5 text-[11px] text-gray-400">
-                {[p.area, p.neighborhood].filter(Boolean).join(" / ") || "بدون منطقه"}
+                {[p.area, p.neighborhood].filter(Boolean).join(" / ") || "No area"}
                 <span className="mx-1 text-gray-200">—</span>
-                {p.area_m2.toLocaleString("fa-IR")} متر
+                {p.area_m2.toLocaleString("en-US")} m²
                 {p.bedrooms > 0 && (
                   <span className="text-gray-300">
                     <span className="mx-1 text-gray-200">—</span>
-                    {p.bedrooms.toLocaleString("fa-IR")} خواب
+                    {p.bedrooms.toLocaleString("en-US")} bed
                   </span>
                 )}
                 {p.parking && (
                   <span className="text-gray-300">
                     <span className="mx-1 text-gray-200">—</span>
-                    پارکینگ
+                    Parking
                   </span>
                 )}
               </p>
             </div>
 
-            <div className="text-left">
+            <div className="text-end">
               <p className="whitespace-nowrap text-sm font-extrabold text-indigo-700">
                 {formatToman(p.price)}
               </p>

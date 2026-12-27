@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Vazirmatn } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic"],
-  weight: ["400", "500", "700", "800"],
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -13,17 +14,25 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "دیل رادار | دستیار بستن معامله",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://deal-radar-sooty.vercel.app"),
+  title: "Deal Radar | Real Estate Deal Assistant",
   description:
-    "به مشاور املاک می‌گوید امروز روی کدام مشتری و کدام فایل کار کند تا احتمال بستن معامله بیشتر شود.",
-  applicationName: "دیل رادار",
+    "Tells a real estate agent which customer and which listing to work on today to increase the chance of closing the deal.",
+  applicationName: "Deal Radar",
   formatDetection: { telephone: false },
   openGraph: {
-    title: "دیل رادار | دستیار بستن معامله",
+    title: "Deal Radar | Real Estate Deal Assistant",
     description:
-      "دستیار هوشمند بستن معامله برای مشاوران املاک؛ اولویت‌ها و قدم بعدی هر معامله.",
+      "Smart deal-closing assistant for real estate agents: priorities and the next step for every deal.",
     type: "website",
-    locale: "fa_IR",
+    locale: "en_US",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Deal Radar — Today dashboard" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Deal Radar | Real Estate Deal Assistant",
+    description: "Know which deal to work on today. Scores, next steps and AI insight for real estate agents.",
+    images: ["/og.png"],
   },
 };
 
@@ -31,8 +40,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fa" dir="rtl">
-      <body className={`${vazirmatn.className} min-h-screen antialiased`}>
+    <html lang="en" dir="ltr">
+      <body className={`${inter.className} min-h-screen antialiased`}>
         {children}
       </body>
     </html>

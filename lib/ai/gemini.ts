@@ -48,7 +48,7 @@ function resolveModel(): string {
 }
 
 export function aiProviderLabel(): string {
-  return isAiEnabled() ? `Gemini (رایگان) — ${resolveModel()}` : "غیرفعال";
+  return isAiEnabled() ? `Gemini (free) — ${resolveModel()}` : "Disabled";
 }
 
 function coerceSignals(raw: unknown): AiSignals {
@@ -77,47 +77,47 @@ function clamp01(n: number): number {
 }
 
 function buildPrompt(notes: string, context: string): string {
-  return `تو دستیار یک مشاور املاک ایرانی هستی. یادداشت زیر نتیجه یک تماس/بازدید است.
-${context ? `زمینه: ${context}` : ""}
+  return `You are a real estate deal assistant. The note below is the outcome of a recent call or visit.
+${context ? `Context: ${context}` : ""}
 
-یادداشت:
+Note:
 """${notes}"""
 
-فقط و فقط JSON معتبر با این ساختار برگردان، بدون هیچ متن اضافه:
+Reply with ONLY a valid JSON object in exactly this structure, with no extra text:
 {"sentiment":"positive|neutral|negative","objection":"price|location|condition|legal|other|none","buying_signal":0.0,"next_action":"...","confidence":0.0}
 
-buying_signal عدد بین 0 تا 1 است که نشان می‌دهد مشتری چقدر به خرید نزدیک است.
-next_action یک اقدام بعدی کوتاه به فارسی است.`;
+buying_signal is a number between 0 and 1 indicating how close the customer is to buying.
+next_action is a short next step written in English.`;
 }
 
 function buildInsightPrompt(ctx: DealInsightContext): string {
   const interactions = ctx.interactions
     .map((i) => {
-      const base = `${i.typeLabel} (${i.outcomeLabel}) — اعتراض: ${i.objectionLabel}`;
-      const note = i.notes ? ` یادداشت: "${i.notes}"` : "";
-      const bs = typeof i.buyingSignal === "number" ? ` سیگنال خرید: ${(i.buyingSignal * 100).toFixed(0)}٪` : "";
+      const base = `${i.typeLabel} (${i.outcomeLabel}) — Objection: ${i.objectionLabel}`;
+      const note = i.notes ? ` Note: "${i.notes}"` : "";
+      const bs = typeof i.buyingSignal === "number" ? ` Buying signal: ${(i.buyingSignal * 100).toFixed(0)}%` : "";
       return `- ${base}${note}${bs}`;
     })
     .join("\n");
 
-  return `تو یک مربی باتجربهٔ فروش ملک در ایران هستی که به مشاور تازه‌کار کمک می‌کند «اصل داستان» یک معامله را سریع بفهمد.
+  return `You are an experienced real estate sales coach helping a junior agent quickly grasp the story of a deal.
 
-پروندهٔ مشتری:
-- نام: ${ctx.customerName}
-- مرحله: ${ctx.stageLabel}
-- امتیاز معامله: ${ctx.score} از ۱۰۰
-- آخرین تعامل: ${ctx.lastInteractionLabel}
-- قوی‌ترین جنبه: ${ctx.strongestFactor}
-- ضعیف‌ترین جنبه: ${ctx.weakestFactor}
-- بهترین فایل پیشنهادی: ${ctx.bestMatch}
-- قدم بعدی سیستم: ${ctx.nextAction}
+Customer file:
+- Name: ${ctx.customerName}
+- Stage: ${ctx.stageLabel}
+- Deal score: ${ctx.score} out of 100
+- Last activity: ${ctx.lastInteractionLabel}
+- Strongest factor: ${ctx.strongestFactor}
+- Weakest factor: ${ctx.weakestFactor}
+- Best proposed listing: ${ctx.bestMatch}
+- System next step: ${ctx.nextAction}
 
-تعامل‌ها:
-${interactions || "(هنوز تعاملی ثبت نشده)"}
+Interactions:
+${interactions || "(No interactions logged yet)"}
 
-در ۳ تا ۶ جملهٔ کوتاه و دقیق به فارسی «اصل داستان» را روایت کن: مشتری چه شرایطی دارد، چرا این امتیاز را گرفته، خطر یا فرصت اصلی کجاست، و اولین قدم عملی امروز چیست. فقط از اطلاعات همین پرونده استفاده کن، اعداد را عیناً ذکر کن، و بدون هیچ عنوان یا متن اضافه فقط یک پاراگراف روان بنویس.
+In 3 to 6 short, precise English sentences, narrate the story of the deal: what the customer's situation is, why this score was given, where the main risk or opportunity lies, and what the single practical first step today should be. Use only the information in this file, quote the numbers exactly, and write a single fluent paragraph with no headings or extra text.
 
-مهم: کل پاسخ تو فقط و فقط به زبان فارسی باشد؛ حتی یک کلمه انگلیسی ننویس. اعداد را هم با همین شکل بنویس. هیچ ساختار، پیش‌نویس، عنوان، بولت، لیست یا توضیح فرایندی در پاسخ نده و هیچ‌چیز درباره چگونگی نوشتن نگو؛ فقط و فقط همان پاراگراف نهایی را یک‌جا بنویس.`;
+Important: respond entirely in English, with not a single word in any other language. Keep numbers in their current form. Do not include any structure, draft, heading, bullet list, or process notes, and do not mention how you are writing. Output only the final paragraph in one piece.`;
 }
 
 type GeminiResult = { ok: true; text: string } | { ok: false; reason: string; status?: number };
@@ -141,7 +141,7 @@ async function callGemini(apiKey: string, model: string, prompt: string, maxToke
         signal: controller.signal,
       }
     );
-if (!res.ok) {
+    if (!res.ok) {
       const body = await res.text();
       return { ok: false, status: res.status, reason: `HTTP ${res.status}: ${body.slice(0, 180)}` };
     }
@@ -172,7 +172,7 @@ export function createGeminiProvider(): LlmProvider {
   const model = resolveModel();
   let lastError = "";
   return {
-    name: "Gemini (رایگان)",
+    name: "Gemini (free)",
     model,
     get lastError() {
       return lastError;
