@@ -92,21 +92,25 @@ export default function NewPropertyForm() {
           <label className="label">Price / deposit (Toman)</label>
           <input name="price" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
         </div>
-        <div className="min-w-0">
-          <label className="label">Area (m²)</label>
-          <input name="area_m2" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
+        <div className="grid grid-cols-2 gap-3 sm:contents">
+          <div className="min-w-0">
+            <label className="label">Area (m²)</label>
+            <input name="area_m2" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
+          </div>
+          <div className="min-w-0">
+            <label className="label">Bedrooms</label>
+            <input name="bedrooms" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
+          </div>
         </div>
-        <div className="min-w-0">
-          <label className="label">Bedrooms</label>
-          <input name="bedrooms" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
-        </div>
-        <div className="min-w-0">
-          <label className="label">Floor</label>
-          <input name="floor" type="number" inputMode="numeric" className="input" dir="ltr" />
-        </div>
-        <div className="min-w-0">
-          <label className="label">Building age (years)</label>
-          <input name="age_years" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
+        <div className="grid grid-cols-2 gap-3 sm:contents">
+          <div className="min-w-0">
+            <label className="label">Floor</label>
+            <input name="floor" type="number" inputMode="numeric" className="input" dir="ltr" />
+          </div>
+          <div className="min-w-0">
+            <label className="label">Building age (years)</label>
+            <input name="age_years" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
+          </div>
         </div>
         <div className="min-w-0 sm:col-span-2">
           <label className="label">Features (comma-separated)</label>

@@ -59,12 +59,14 @@ export default async function PropertiesPage() {
             style={{ animationDelay: `${80 + i * 50}ms` }}
           >
             <div className="min-w-0 flex-1">
-              <p className="flex flex-wrap items-center gap-2 break-words font-bold text-gray-800">
-                {p.title}
-                <span className={`badge ${statusColors[p.status]} text-[10px]`}>
+              <div className="flex items-start justify-between gap-2 sm:justify-start">
+                <p className="min-w-0 break-words font-bold text-gray-800">
+                  {p.title}
+                </p>
+                <span className={`badge shrink-0 ${statusColors[p.status]} text-[10px]`}>
                   {STATUS_LABELS[p.status]}
                 </span>
-              </p>
+              </div>
               <p className="mt-1.5 break-words text-[11px] leading-5 text-gray-400">
                 {[p.area, p.neighborhood].filter(Boolean).join(" / ") || "No area"}
                 <span className="mx-1 text-gray-200">—</span>

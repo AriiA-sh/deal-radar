@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { TodayCard } from "@/types";
+import { humanizeDetail } from "@/lib/format";
 import { FlameIcon, AlertIcon, HomeIcon, ClockIcon, ChatIcon } from "@/components/Icons";
 
 const KIND_CONFIG: Record<
@@ -80,7 +81,10 @@ export default function TodayCardItem({
             {cfg.label}
           </span>
         </div>
-        <span className="text-[11px] font-bold text-gray-400" dir="ltr">
+        <span
+          className="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-bold leading-none text-gray-500"
+          dir="ltr"
+        >
           {card.intensity.toLocaleString("en-US")}%
         </span>
       </div>
@@ -94,7 +98,7 @@ export default function TodayCardItem({
           {card.reasons.slice(0, 3).map((r, i) => (
             <li key={i} className="flex items-start gap-1.5">
               <span className="mt-1 h-1 w-1 flex-shrink-0 rounded-full bg-gray-300" />
-              <span>{r}</span>
+              <span>{humanizeDetail(r)}</span>
             </li>
           ))}
         </ul>

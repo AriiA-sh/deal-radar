@@ -15,7 +15,7 @@ export default function SignOutButton({
   return (
     <button
       type="button"
-      className={`flex items-center justify-center gap-2 rounded-xl text-xs text-gray-400 transition-all hover:bg-red-50 hover:text-red-500 ${
+      className={`flex items-center justify-center gap-2 rounded-xl text-xs text-gray-500 transition-all hover:bg-red-50 hover:text-red-500 ${
         compact ? "min-h-11 px-3 py-2 text-xs" : "w-full px-3 py-2"
       } ${className}`}
       onClick={async () => {

@@ -143,7 +143,16 @@ async function callGemini(apiKey: string, model: string, prompt: string, maxToke
     );
     if (!res.ok) {
       const body = await res.text();
-      return { ok: false, status: res.status, reason: `HTTP ${res.status}: ${body.slice(0, 180)}` };
+      let reason = `HTTP ${res.status}: ${body.slice(0, 120)}`;
+      try {
+        const parsed = JSON.parse(body) as { error?: { message?: string } };
+        if (parsed.error?.message) {
+          reason = `HTTP ${res.status}: ${parsed.error.message.slice(0, 120)}`;
+        }
+      } catch {
+        // keep the raw excerpt fallback
+      }
+      return { ok: false, status: res.status, reason };
     }
     const data = (await res.json()) as {
       candidates?: { content?: { parts?: { text?: string }[] } }[];
@@ -167,6 +176,10 @@ async function callGemini(apiKey: string, model: string, prompt: string, maxToke
   }
 }
 
+export function shouldTryFallback(status?: number): boolean {
+  return status === 404 || status === 429 || (typeof status === "number" && status >= 500);
+}
+
 export function createGeminiProvider(): LlmProvider {
   const apiKey = process.env.GEMINI_API_KEY ?? "";
   const model = resolveModel();
@@ -179,7 +192,14 @@ export function createGeminiProvider(): LlmProvider {
     },
     async extractSignals(notes: string, context: string): Promise<AiSignals> {
       if (!apiKey) return { ...DEFAULT_SIGNALS };
-      const result = await callGemini(apiKey, model, buildPrompt(notes, context), 256);
+      const chain = [model, ...FALLBACK_MODELS.filter((m) => m !== model)];
+      let result: GeminiResult = { ok: false, reason: "not attempted" };
+      for (const candidate of chain) {
+        result = await callGemini(apiKey, candidate, buildPrompt(notes, context), 256);
+        if (result.ok) break;
+        lastError = result.reason;
+        if (!shouldTryFallback(result.status)) break;
+      }
       if (!result.ok) {
         lastError = result.reason;
         return { ...DEFAULT_SIGNALS };
@@ -204,7 +224,7 @@ export function createGeminiProvider(): LlmProvider {
         const result = await callGemini(apiKey, candidate, buildInsightPrompt(context), 640);
         if (result.ok) return result.text;
         lastError = result.reason;
-        if (result.status !== 429) break;
+        if (!shouldTryFallback(result.status)) break;
       }
       return "";
     },

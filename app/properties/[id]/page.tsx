@@ -4,6 +4,7 @@ import AppShell from "@/components/layout/AppShell";
 import { createClient } from "@/lib/supabase/server";
 import { rankProperties } from "@/lib/scoring/match-score";
 import { ArrowBackIcon } from "@/components/Icons";
+import ReasonList from "@/components/ui/ReasonList";
 import {
   formatToman,
   formatDate,
@@ -13,6 +14,14 @@ import {
 import type { Customer, Interaction, Property } from "@/types";
 
 export const dynamic = "force-dynamic";
+
+const statusColors: Record<string, string> = {
+  available: "bg-emerald-50 text-emerald-600",
+  reserved: "bg-amber-50 text-amber-600",
+  sold: "bg-gray-100 text-gray-400",
+  rented: "bg-gray-100 text-gray-400",
+  inactive: "bg-gray-100 text-gray-300",
+};
 
 export default async function PropertyDetailPage({
   params,
@@ -44,6 +53,13 @@ export default async function PropertyDetailPage({
     .map((c) => ({ customer: c, match: rankProperties(c, [property])[0] }))
     .sort((a, b) => b.match.score - a.match.score)
     .slice(0, 8);
+  const features = [
+    ...property.features,
+    ...(property.parking &&
+    !property.features.some((f) => f.trim().toLowerCase() === "parking")
+      ? ["Parking"]
+      : []),
+  ];
 
   return (
     <AppShell active="/properties">
@@ -51,7 +67,7 @@ export default async function PropertyDetailPage({
         href="/properties"
         className="mb-4 inline-flex min-h-10 items-center gap-1.5 text-xs font-medium text-indigo-500 transition-colors hover:text-indigo-700 animate-fade-up sm:mb-5"
       >
-        <ArrowBackIcon className="h-3.5 w-3.5 rotate-180" />
+        <ArrowBackIcon className="h-3.5 w-3.5" />
         Back to listings
       </Link>
 
@@ -63,7 +79,7 @@ export default async function PropertyDetailPage({
           <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-500 sm:mt-1.5 sm:text-sm">
             {[property.area, property.neighborhood].filter(Boolean).join(" / ") || "No area"}
             <span className="text-gray-300">|</span>
-            <span className="badge bg-emerald-50 text-emerald-600">
+            <span className={`badge ${statusColors[property.status] ?? "bg-gray-100 text-gray-500"}`}>
               {STATUS_LABELS[property.status]}
             </span>
           </p>
@@ -95,12 +111,22 @@ export default async function PropertyDetailPage({
             </div>
             <div className="col-span-2 min-w-0 rounded-xl bg-gray-50 px-3 py-2.5">
               <p className="text-[10px] text-gray-400">Features</p>
-              <p className="mt-0.5 break-words font-medium">
-                {property.features.length ? property.features.join(", ") : "—"}
-                {property.parking && <span className="ms-2">• Parking</span>}
-              </p>
+              {features.length > 0 ? (
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {features.map((f) => (
+                    <span
+                      key={f}
+                      className="rounded-lg border border-gray-200/80 bg-white px-2.5 py-1 text-xs font-medium text-gray-600"
+                    >
+                      {f}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-0.5 font-medium">—</p>
+              )}
             </div>
-            <p className="col-span-2 text-[11px] text-gray-300">
+            <p className="col-span-2 text-[11px] text-gray-400">
               Added: {formatDate(property.created_at)}
             </p>
           </div>
@@ -134,13 +160,12 @@ export default async function PropertyDetailPage({
                       {match.score.toLocaleString("en-US")}%
                     </span>
                   </div>
-                  <p className="mt-1 break-words text-[11px] leading-5 text-gray-400">
-                    {match.reasons
+                  <ReasonList
+                    items={match.reasons
                       .filter((r) => r.detail)
                       .slice(0, 3)
-                      .map((r) => r.detail)
-                      .join(" | ")}
-                  </p>
+                      .map((r) => r.detail)}
+                  />
                 </Link>
               ))}
             </div>
@@ -173,7 +198,7 @@ export default async function PropertyDetailPage({
                     >
                       {OUTCOME_LABELS[f.outcome]}
                     </span>
-                    <span className="ms-auto text-gray-300">
+                    <span className="ms-auto text-[11px] font-medium text-gray-400">
                       {formatDate(f.created_at)}
                     </span>
                   </div>

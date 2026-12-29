@@ -1,5 +1,5 @@
 import type { TodayCard } from "@/types";
-import { daysSince } from "@/lib/format";
+import { daysSince, clipText } from "@/lib/format";
 import { OBJECTION_LABELS } from "@/lib/format";
 import type { ScoreComputation } from "@/lib/scoring/service";
 
@@ -115,7 +115,9 @@ function findOpenObjection(c: ScoreComputation): TodayCard | null {
         customer_id: c.customer.id,
         intensity: 70 + idx * 2,
         reasons: [
-          i.notes ? `Note: ${i.notes.slice(0, 80)}` : `Objection: ${OBJECTION_LABELS[i.objection]}`,
+          i.notes
+            ? `Note: ${clipText(i.notes, 90)}`
+            : `Objection: ${OBJECTION_LABELS[i.objection]}`,
         ],
         next_action:
           i.objection === "price"

@@ -2,7 +2,8 @@ import Link from "next/link";
 import AppShell from "@/components/layout/AppShell";
 import NewCustomerForm from "@/components/customer/NewCustomerForm";
 import { loadUserData } from "@/lib/scoring/service";
-import { formatToman, daysAgoLabel, STAGE_LABELS, INTENT_LABELS } from "@/lib/format";
+import { STAGE_LABELS, INTENT_LABELS, daysAgoLabel } from "@/lib/format";
+import BudgetRange from "@/components/ui/BudgetRange";
 
 export const dynamic = "force-dynamic";
 
@@ -53,14 +54,18 @@ export default async function CustomersPage({
         <NewCustomerForm />
       </div>
 
-      <form className="mb-5 grid grid-cols-1 gap-2 animate-fade-up d1 sm:flex sm:flex-wrap">
+      <form className="mb-5 grid grid-cols-[minmax(0,1fr)_auto] gap-2 animate-fade-up d1 sm:flex sm:flex-wrap">
         <input
           name="q"
           defaultValue={q}
-          className="input w-full sm:max-w-xs"
+          className="input col-span-2 w-full sm:max-w-xs"
           placeholder="Search by name or phone..."
         />
-        <select name="stage" defaultValue={stage ?? ""} className="input w-full sm:max-w-44">
+        <select
+          name="stage"
+          defaultValue={stage ?? ""}
+          className="input min-w-0 w-full sm:max-w-44"
+        >
           <option value="">All stages</option>
           {Object.entries(STAGE_LABELS).map(([k, v]) => (
             <option key={k} value={k}>
@@ -68,7 +73,7 @@ export default async function CustomersPage({
             </option>
           ))}
         </select>
-        <button type="submit" className="btn-ghost w-full sm:w-auto">
+        <button type="submit" className="btn-ghost px-5">
           Filter
         </button>
       </form>
@@ -89,42 +94,51 @@ export default async function CustomersPage({
           <Link
             key={c.id}
             href={`/customers/${c.id}`}
-            className="card-hover flex items-center justify-between gap-3 p-4 animate-fade-up sm:gap-4 sm:p-5"
+            className="card-hover flex items-start justify-between gap-3 p-4 animate-fade-up sm:items-center sm:gap-4 sm:p-5"
             style={{ animationDelay: `${80 + i * 50}ms` }}
           >
             <div className="min-w-0 flex-1">
-              <p className="flex flex-wrap items-center gap-1.5 break-words font-bold text-gray-800">
-                {c.name}
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                <p className="break-words font-bold text-gray-800">{c.name}</p>
                 <span className="badge bg-gray-100 text-[10px] text-gray-500">
                   {INTENT_LABELS[c.intent]}
                 </span>
-                <span className="badge bg-indigo-50 text-[10px] text-indigo-600">
-                  {STAGE_LABELS[c.deal_stage]}
+                <span className="flex basis-full sm:basis-auto">
+                  <span className="badge bg-indigo-50 text-[10px] text-indigo-600">
+                    {STAGE_LABELS[c.deal_stage]}
+                  </span>
                 </span>
-              </p>
+              </div>
               <p className="mt-1.5 break-words text-[11px] leading-5 text-gray-400">
-                Budget: {formatToman(c.budget_min)} to {formatToman(c.budget_max)}
+                <span className="text-gray-500">Budget:</span>{" "}
+                <BudgetRange
+                  min={c.budget_min}
+                  max={c.budget_max}
+                  className="font-medium text-gray-500"
+                />
                 {c.areas.length > 0 && (
-                  <span className="text-gray-400">
-                    {" "}— {c.areas.join(", ")}
+                  <span className="block break-words">
+                    <span className="text-gray-500">Area:</span> {c.areas.join(", ")}
                   </span>
                 )}
               </p>
             </div>
 
-            <div className="flex shrink-0 flex-col items-end gap-1.5">
+            <div className="flex w-[4.75rem] shrink-0 flex-col items-end gap-1.5 pt-0.5 sm:w-auto sm:pt-0">
               <span
-                className={`bg-gradient-to-l ${scoreColor(c.score)} rounded-full px-2.5 py-1 text-[11px] font-bold shadow-sm`}
+                className={`bg-gradient-to-l ${scoreColor(c.score)} min-w-9 rounded-full px-2.5 py-1 text-center text-[11px] font-bold shadow-sm`}
               >
                 {c.score.toLocaleString("en-US")}
               </span>
-              <div className="h-1 w-12 overflow-hidden rounded-full bg-gray-100 sm:w-14">
+              <div className="h-1 w-full overflow-hidden rounded-full bg-gray-100 sm:w-14">
                 <div
                   className={`anim-bar h-full rounded-full ${scoreBarColor(c.score)}`}
                   style={{ width: `${c.score}%`, animationDelay: `${200 + i * 60}ms` }}
                 />
               </div>
-              <span className="text-[10px] text-gray-300">{daysAgoLabel(c.last_interaction_at)}</span>
+              <span className="whitespace-nowrap text-[10px] text-gray-400">
+                {daysAgoLabel(c.last_interaction_at)}
+              </span>
             </div>
           </Link>
         ))}

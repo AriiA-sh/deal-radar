@@ -8,6 +8,26 @@ export function formatNumber(value: number | null | undefined): string {
   return value.toLocaleString("en-US");
 }
 
+/**
+ * Polish scoring detail strings for display: proper m²/≥ glyphs and
+ * non-breaking spaces so units stay attached to their numbers on narrow cards.
+ */
+export function humanizeDetail(text: string): string {
+  return text
+    .replace(/(\d[\d,]*)\s*m2\b/g, "$1\u00a0m²")
+    .replace(/>=\s*(\d+)/g, "≥\u00a0$1")
+    .replace(/\u00a0m²\s+\(/g, "\u00a0m²\u00a0(");
+}
+
+export function clipText(text: string, maxLength: number): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLength) return clean;
+  const cut = clean.slice(0, maxLength);
+  const lastSpace = cut.lastIndexOf(" ");
+  const end = lastSpace > Math.floor(maxLength * 0.6) ? lastSpace : maxLength;
+  return `${cut.slice(0, end).trimEnd()}…`;
+}
+
 export function formatDate(iso: string | null | undefined): string {
   if (!iso) return "—";
   try {

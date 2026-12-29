@@ -22,15 +22,26 @@ export default function CustomerInsight({
 
   const load = useCallback(async () => {
     setState({ kind: "loading" });
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
-      const res = await fetch(`/api/ai/insight?customer_id=${encodeURIComponent(customerId)}`);
+      const res = await fetch(`/api/ai/insight?customer_id=${encodeURIComponent(customerId)}`, {
+        signal: controller.signal,
+      });
       const data = (await res.json()) as InsightResponse;
       if (!mountedRef.current) return;
       if (!data.enabled) setState({ kind: "disabled" });
       else if (data.insight) setState({ kind: "done", text: data.insight });
       else setState({ kind: "error", text: data.error ?? "No response" });
-    } catch {
-      if (mountedRef.current) setState({ kind: "error", text: "Couldn't reach the service" });
+    } catch (err) {
+      if (!mountedRef.current) return;
+      const timedOut = err instanceof DOMException && err.name === "AbortError";
+      setState({
+        kind: "error",
+        text: timedOut ? "Request timed out" : "Couldn't reach the service",
+      });
+    } finally {
+      window.clearTimeout(timeout);
     }
   }, [customerId]);
 

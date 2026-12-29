@@ -8,8 +8,9 @@ import { createClient } from "@/lib/supabase/server";
 import { computeDealScore } from "@/lib/scoring/deal-score";
 import { rankProperties } from "@/lib/scoring/match-score";
 import { ArrowBackIcon } from "@/components/Icons";
+import BudgetRange from "@/components/ui/BudgetRange";
+import ReasonList from "@/components/ui/ReasonList";
 import {
-  formatToman,
   formatDate,
   daysAgoLabel,
   STAGE_LABELS,
@@ -69,7 +70,7 @@ export default async function CustomerDetailPage({
         href="/customers"
         className="mb-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg pr-2 text-xs font-medium text-indigo-500 transition-colors hover:text-indigo-700 animate-fade-up sm:mb-5"
       >
-        <ArrowBackIcon className="h-3.5 w-3.5 rotate-180" />
+        <ArrowBackIcon className="h-3.5 w-3.5" />
         Back to customers
       </Link>
 
@@ -171,13 +172,12 @@ export default async function CustomerDetailPage({
                         {m.score.toLocaleString("en-US")}%
                       </span>
                     </div>
-                    <p className="mt-1 break-words text-[11px] leading-5 text-gray-400">
-                      {m.reasons
+                    <ReasonList
+                      items={m.reasons
                         .filter((r) => r.detail)
                         .slice(0, 3)
-                        .map((r) => `${r.label}: ${r.detail}`)
-                        .join(" | ")}
-                    </p>
+                        .map((r) => `${r.label}: ${r.detail}`)}
+                    />
                   </Link>
                 );
               })}
@@ -208,7 +208,7 @@ export default async function CustomerDetailPage({
                     className="animate-fade-up rounded-xl border border-gray-100 p-3 transition-all hover:border-indigo-100 sm:p-3.5"
                     style={{ animationDelay: `${400 + idx * 50}ms` }}
                   >
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:gap-2">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[11px]">
                       <span className={`badge ${outcomeColors[i.outcome]}`}>
                         {OUTCOME_LABELS[i.outcome]}
                       </span>
@@ -220,7 +220,7 @@ export default async function CustomerDetailPage({
                           Objection: {OBJECTION_LABELS[i.objection]}
                         </span>
                       )}
-                      <span className="ms-auto text-gray-300">
+                      <span className="w-full text-[10px] font-medium text-gray-400 sm:ms-auto sm:w-auto sm:text-[11px]">
                         {formatDate(i.created_at)}
                       </span>
                     </div>
@@ -249,7 +249,7 @@ export default async function CustomerDetailPage({
             <div className="col-span-2 min-w-0 rounded-xl bg-gray-50 px-3 py-2.5 md:col-span-1">
               <p className="text-[10px] text-gray-400">Budget</p>
               <p className="break-words text-[13px] font-medium leading-5 sm:text-sm">
-                {formatToman(customer.budget_min)} to {formatToman(customer.budget_max)}
+                <BudgetRange min={customer.budget_min} max={customer.budget_max} />
               </p>
             </div>
             <div className="min-w-0 rounded-xl bg-gray-50 px-3 py-2.5">

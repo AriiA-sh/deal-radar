@@ -57,22 +57,24 @@ export default function NewInteractionForm({
     >
       <h3 className="font-bold text-gray-800">New interaction</h3>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="min-w-0">
-          <label className="label">Type</label>
-          <select name="type" className="input">
-            <option value="call">Call</option>
-            <option value="visit">Visit</option>
-            <option value="meeting">Meeting</option>
-            <option value="message">Message</option>
-          </select>
-        </div>
-        <div className="min-w-0">
-          <label className="label">Outcome</label>
-          <select name="outcome" className="input">
-            <option value="positive">Positive</option>
-            <option value="neutral">Neutral</option>
-            <option value="negative">Negative</option>
-          </select>
+        <div className="grid grid-cols-2 gap-3 sm:contents">
+          <div className="min-w-0">
+            <label className="label">Type</label>
+            <select name="type" className="input">
+              <option value="call">Call</option>
+              <option value="visit">Visit</option>
+              <option value="meeting">Meeting</option>
+              <option value="message">Message</option>
+            </select>
+          </div>
+          <div className="min-w-0">
+            <label className="label">Outcome</label>
+            <select name="outcome" className="input">
+              <option value="positive">Positive</option>
+              <option value="neutral">Neutral</option>
+              <option value="negative">Negative</option>
+            </select>
+          </div>
         </div>
         <div className="min-w-0">
           <label className="label">Main objection</label>
@@ -97,7 +99,7 @@ export default function NewInteractionForm({
         </div>
       </div>
       <div className="min-w-0">
-        <label className="label">Short notes (a few words at least, for smart analysis)</label>
+        <label className="label">Short notes (for smart analysis)</label>
         <textarea
           name="notes"
           className="input min-h-20"

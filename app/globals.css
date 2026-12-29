@@ -730,6 +730,11 @@ button:focus-visible {
     padding-bottom: 0.625rem;
   }
 
+  .card,
+  .card-hover {
+    padding: 1rem;
+  }
+
   input.input,
   select.input {
     min-height: 2.75rem;
