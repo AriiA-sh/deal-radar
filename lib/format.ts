@@ -1,6 +1,6 @@
-export function formatToman(value: number): string {
+export function formatPrice(value: number): string {
   if (!value) return "—";
-  return `${value.toLocaleString("en-US")} Toman`;
+  return `$${value.toLocaleString("en-US")}`;
 }
 
 export function formatNumber(value: number | null | undefined): string {

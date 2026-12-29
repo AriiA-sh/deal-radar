@@ -6,7 +6,7 @@ import { rankProperties } from "@/lib/scoring/match-score";
 import { ArrowBackIcon } from "@/components/Icons";
 import ReasonList from "@/components/ui/ReasonList";
 import {
-  formatToman,
+  formatPrice,
   formatDate,
   OUTCOME_LABELS,
   STATUS_LABELS,
@@ -85,7 +85,7 @@ export default async function PropertyDetailPage({
           </p>
         </div>
         <p className="text-lg font-extrabold text-indigo-700 sm:whitespace-nowrap">
-          {formatToman(property.price)}
+          {formatPrice(property.price)}
         </p>
       </div>
 

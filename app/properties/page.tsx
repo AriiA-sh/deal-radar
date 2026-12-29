@@ -2,7 +2,7 @@ import Link from "next/link";
 import AppShell from "@/components/layout/AppShell";
 import NewPropertyForm from "@/components/property/NewPropertyForm";
 import { createClient } from "@/lib/supabase/server";
-import { formatToman, STATUS_LABELS } from "@/lib/format";
+import { formatPrice, STATUS_LABELS } from "@/lib/format";
 import type { Property } from "@/types";
 
 export const dynamic = "force-dynamic";
@@ -88,7 +88,7 @@ export default async function PropertiesPage() {
 
             <div className="sm:text-end">
               <p className="whitespace-nowrap text-sm font-extrabold text-indigo-700 sm:text-base">
-                {formatToman(p.price)}
+                {formatPrice(p.price)}
               </p>
             </div>
           </Link>

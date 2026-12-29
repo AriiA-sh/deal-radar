@@ -101,11 +101,11 @@ export default function NewCustomerForm() {
         </div>
         <div className="grid grid-cols-2 gap-3 sm:contents">
           <div className="min-w-0">
-            <label className="label">Min budget (Toman)</label>
+            <label className="label">Min budget (USD)</label>
             <input name="budget_min" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
           </div>
           <div className="min-w-0">
-            <label className="label">Max budget (Toman)</label>
+            <label className="label">Max budget (USD)</label>
             <input name="budget_max" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
           </div>
         </div>

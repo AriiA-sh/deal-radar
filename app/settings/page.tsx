@@ -37,9 +37,9 @@ export default async function SettingsPage() {
 
         <div className="card min-w-0 animate-fade-up d2">
           <h3 className="mb-2 font-bold text-gray-800">Currency</h3>
-          <p className="text-sm text-gray-600">Toman</p>
+          <p className="text-sm text-gray-600">USD ($)</p>
           <p className="mt-1 text-xs text-gray-400">
-            All prices and budgets are stored and displayed in Toman.
+            All prices and budgets are stored and displayed in US dollars.
           </p>
         </div>
 

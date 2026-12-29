@@ -89,7 +89,7 @@ export default function NewPropertyForm() {
           <input name="neighborhood" className="input" placeholder="Clissold" />
         </div>
         <div className="min-w-0">
-          <label className="label">Price / deposit (Toman)</label>
+          <label className="label">Price / deposit (USD)</label>
           <input name="price" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
         </div>
         <div className="grid grid-cols-2 gap-3 sm:contents">

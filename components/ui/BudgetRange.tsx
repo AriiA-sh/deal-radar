@@ -1,14 +1,15 @@
-import { formatNumber, formatToman } from "@/lib/format";
+import { formatPrice } from "@/lib/format";
 
 /**
  * Renders a budget range as separate non-breaking pieces so a line break can
- * only happen between the two amounts, never between a number and "Toman".
+ * only happen between the two amounts, never between a number and its
+ * currency symbol.
  */
-export function formatTomanRangeParts(min: number, max: number): string[] {
+export function formatPriceRangeParts(min: number, max: number): string[] {
   if (!min && !max) return ["—"];
-  if (!min) return [formatToman(max)];
-  if (!max) return [formatToman(min)];
-  return [`${formatNumber(min)} –`, `${formatNumber(max)} Toman`];
+  if (!min) return [formatPrice(max)];
+  if (!max) return [formatPrice(min)];
+  return [`${formatPrice(min)} –`, formatPrice(max)];
 }
 
 export default function BudgetRange({
@@ -20,7 +21,7 @@ export default function BudgetRange({
   max: number;
   className?: string;
 }) {
-  const parts = formatTomanRangeParts(min, max);
+  const parts = formatPriceRangeParts(min, max);
   return (
     <span className={className}>
       {parts.map((part, i) => (
