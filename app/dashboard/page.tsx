@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AppShell from "@/components/layout/AppShell";
 import TodayCardItem from "@/components/dashboard/TodayCardItem";
+import LoadSampleDataButton from "@/components/dashboard/LoadSampleDataButton";
 import { computeAllScores } from "@/lib/scoring/service";
 import { buildTodayFeed } from "@/lib/today/build-feed";
 
@@ -59,10 +60,11 @@ export default async function DashboardPage() {
             Nothing to show yet
           </p>
           <p className="mb-4 text-xs text-gray-400">
-            Add a few customers and listings and your priorities will appear here.
+            Load a sample workspace or add a few customers and listings.
           </p>
           <div className="flex flex-wrap justify-center gap-2">
-            <Link href="/customers" className="btn-primary btn-glow text-xs">
+            <LoadSampleDataButton />
+            <Link href="/customers" className="btn-ghost text-xs">
               Add customer
             </Link>
             <Link href="/properties" className="btn-ghost text-xs">

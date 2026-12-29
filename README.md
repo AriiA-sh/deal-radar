@@ -60,13 +60,23 @@ npm run dev
 
 Open `http://localhost:3000`, sign up, and you are in.
 
-### 5. Sample data (optional)
+### 5. Sample data & live demo
+
+The login page includes an **Explore the live demo** button that signs visitors into a
+shared, pre-seeded sample workspace (`demo@dealradar.app` / `DemoRadar2026!`).
+New signups automatically receive the same sample workspace, and any empty account
+can load it from the dashboard with **Load sample data**.
+
+To (re)build the demo workspace from `lib/sample-data.json`:
 
 ```bash
-npm run seed
+npm run seed:demo
+# or seed an existing empty account:
+node scripts/seed-demo.mjs --email you@example.com
 ```
 
-The seed script uses `SUPABASE_SERVICE_ROLE_KEY` to create a demo account with customers, properties and interactions so the dashboard is not empty. It never runs in the browser.
+The script uses `SUPABASE_SERVICE_ROLE_KEY` and never runs in the browser.
+`npm run seed` remains available for seeding a single account with the older minimal sample.
 
 ## Tests & quality checks
 
@@ -77,7 +87,8 @@ npm run lint       # ESLint (Next.js config)
 npm run build      # production build
 ```
 
-Current coverage: 23 unit tests across deal scoring, property matching, next-action logic and the Gemini prompt/parsing layer. Every Gemini call is mocked in tests — no network or real key needed.
+Current coverage: 28+ unit tests across deal scoring, property matching, next-action logic,
+formatting helpers, sample-data integrity and the Gemini prompt/parsing layer. Every Gemini call is mocked in tests — no network or real key needed.
 
 ## Scoring logic (v1)
 

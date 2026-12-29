@@ -40,10 +40,10 @@ const day = 86_400_000;
 const ago = (d) => new Date(Date.now() - d * day).toISOString();
 
 const properties = [
-  { title: "2-bed apartment, North London", area: "North London", neighborhood: "Clissold", price: 4_800_000_000, area_m2: 85, bedrooms: 2, floor: 3, parking: true, age_years: 6, features: ["Elevator", "Balcony"], status: "available" },
-  { title: "3-bed apartment, Kensington", area: "Kensington", neighborhood: "Holland Park", price: 5_200_000_000, area_m2: 110, bedrooms: 3, floor: 5, parking: true, age_years: 2, features: ["Elevator", "Storage"], status: "available" },
-  { title: "2-bed basement flat, Camden", area: "Camden", neighborhood: "", price: 3_200_000_000, area_m2: 75, bedrooms: 2, floor: -1, parking: false, age_years: 15, features: [], status: "available" },
-  { title: "2-bed apartment, Stratford", area: "Stratford", neighborhood: "", price: 4_300_000_000, area_m2: 95, bedrooms: 2, floor: 2, parking: true, age_years: 10, features: ["Elevator"], status: "available" },
+  { title: "2-bed apartment, North London", area: "North London", neighborhood: "Clissold", price: 485_000, area_m2: 85, bedrooms: 2, floor: 3, parking: true, age_years: 6, features: ["Elevator", "Balcony"], status: "available" },
+  { title: "3-bed apartment, Kensington", area: "Kensington", neighborhood: "Holland Park", price: 520_000, area_m2: 110, bedrooms: 3, floor: 5, parking: true, age_years: 2, features: ["Elevator", "Storage"], status: "available" },
+  { title: "2-bed basement flat, Camden", area: "Camden", neighborhood: "", price: 320_000, area_m2: 75, bedrooms: 2, floor: -1, parking: false, age_years: 15, features: [], status: "available" },
+  { title: "2-bed apartment, Stratford", area: "Stratford", neighborhood: "", price: 430_000, area_m2: 95, bedrooms: 2, floor: 2, parking: true, age_years: 10, features: ["Elevator"], status: "available" },
 ].map((p) => ({ ...p, owner_user_id: user.id }));
 
 const { data: propsInserted, error: propErr } = await supabase.from("properties").insert(properties).select();
@@ -51,9 +51,9 @@ if (propErr) { console.error("Error inserting listings:", propErr.message); proc
 console.log(`${propsInserted.length} listings inserted`);
 
 const customers = [
-  { name: "Michael Anderson", phone: "+44 7700 900111", intent: "buy", budget_min: 4_000_000_000, budget_max: 5_000_000_000, areas: ["North London"], property_type: "apartment", min_area_m2: 80, bedrooms: 2, parking_required: true, must_haves: ["Elevator"], deal_stage: "visited", score: 65, last_interaction_at: ago(2) },
-  { name: "Emily Carter", phone: "+44 7700 900222", intent: "buy", budget_min: 3_500_000_000, budget_max: 4_500_000_000, areas: ["Stratford", "Camden"], property_type: "apartment", min_area_m2: 70, bedrooms: 2, parking_required: false, must_haves: [], deal_stage: "negotiation", score: 58, last_interaction_at: ago(9) },
-  { name: "David Miller", phone: "+44 7700 900333", intent: "rent", budget_min: 150_000_000, budget_max: 250_000_000, areas: ["Camden"], property_type: "apartment", min_area_m2: null, bedrooms: null, parking_required: false, must_haves: [], deal_stage: "new_lead", score: 19, last_interaction_at: ago(20) },
+  { name: "Michael Anderson", phone: "+44 7700 900111", intent: "buy", budget_min: 400_000, budget_max: 500_000, areas: ["North London"], property_type: "apartment", min_area_m2: 80, bedrooms: 2, parking_required: true, must_haves: ["Elevator"], deal_stage: "visited", score: 65, last_interaction_at: ago(2) },
+  { name: "Emily Carter", phone: "+44 7700 900222", intent: "buy", budget_min: 350_000, budget_max: 450_000, areas: ["Stratford", "Camden"], property_type: "apartment", min_area_m2: 70, bedrooms: 2, parking_required: false, must_haves: [], deal_stage: "negotiation", score: 58, last_interaction_at: ago(9) },
+  { name: "David Miller", phone: "+44 7700 900333", intent: "rent", budget_min: 1_500, budget_max: 2_500, areas: ["Camden"], property_type: "apartment", min_area_m2: null, bedrooms: null, parking_required: false, must_haves: [], deal_stage: "new_lead", score: 19, last_interaction_at: ago(20) },
 ].map((c) => ({ ...c, owner_user_id: user.id }));
 
 const { data: custsInserted, error: custErr } = await supabase.from("customers").insert(customers).select();

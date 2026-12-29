@@ -55,9 +55,9 @@ export default function CustomerInsight({
 
   return (
     <div className="card relative min-w-0 overflow-hidden animate-fade-up d1">
-      <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-l from-indigo-500 via-violet-500 to-fuchsia-400" />
+      <div className="brand-gradient absolute inset-x-0 top-0 h-0.5" />
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 shadow-md shadow-indigo-500/25">
+        <div className="brand-gradient flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-md shadow-indigo-500/25">
           <SparkleIcon className="h-5 w-5 text-white" />
         </div>
         <div className="min-w-0 flex-1">
@@ -80,9 +80,9 @@ export default function CustomerInsight({
 
       {state.kind === "loading" && (
         <div className="space-y-2">
-          <div className="h-3 w-full rounded-full bg-gradient-to-l from-gray-100 to-gray-200 opacity-70 animate-pulse" />
-          <div className="h-3 w-11/12 rounded-full bg-gradient-to-l from-gray-100 to-gray-200 opacity-70 animate-pulse" />
-          <div className="h-3 w-4/6 rounded-full bg-gradient-to-l from-gray-100 to-gray-200 opacity-70 animate-pulse" />
+          <div className="h-3 w-full rounded-full bg-gray-200 opacity-70 animate-pulse" />
+          <div className="h-3 w-11/12 rounded-full bg-gray-200 opacity-70 animate-pulse" />
+          <div className="h-3 w-4/6 rounded-full bg-gray-200 opacity-70 animate-pulse" />
         </div>
       )}
 

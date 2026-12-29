@@ -8,14 +8,14 @@ import BudgetRange from "@/components/ui/BudgetRange";
 export const dynamic = "force-dynamic";
 
 function scoreColor(score: number): string {
-  if (score >= 65) return "from-rose-50 to-red-50 text-red-600";
-  if (score >= 40) return "from-amber-50 to-orange-50 text-amber-600";
-  return "from-gray-50 to-gray-50 text-gray-500";
+  if (score >= 65) return "bg-rose-50 from-rose-50 to-red-50 text-red-600";
+  if (score >= 40) return "bg-amber-50 from-amber-50 to-orange-50 text-amber-600";
+  return "bg-gray-50 from-gray-50 to-gray-50 text-gray-500";
 }
 
 function scoreBarColor(score: number): string {
-  if (score >= 65) return "bg-gradient-to-l from-rose-400 to-red-400";
-  if (score >= 40) return "bg-gradient-to-l from-amber-400 to-orange-400";
+  if (score >= 65) return "bg-rose-400 bg-gradient-to-l from-rose-400 to-red-400";
+  if (score >= 40) return "bg-amber-400 bg-gradient-to-l from-amber-400 to-orange-400";
   return "bg-gray-300";
 }
 

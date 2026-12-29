@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { loginSchema } from "@/lib/validation/schemas";
+import { DEMO_EMAIL, DEMO_PASSWORD } from "@/lib/demo";
 
 const MailIcon = () => (
   <svg
@@ -50,6 +51,12 @@ const UserIcon = () => (
   >
     <circle cx="12" cy="8" r="4" />
     <path d="M4 20c1.5-3.5 4.6-5 8-5s6.5 1.5 8 5" />
+  </svg>
+);
+
+const PlayIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M8 5.5v13l11-6.5-11-6.5Z" />
   </svg>
 );
 
@@ -124,6 +131,36 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
+
+  async function handleDemo() {
+    setError(null);
+    setSuccess(null);
+    setDemoLoading(true);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithPassword({
+        email: DEMO_EMAIL,
+        password: DEMO_PASSWORD,
+      });
+      if (error) throw error;
+      router.replace("/dashboard");
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not open the demo workspace");
+    } finally {
+      setDemoLoading(false);
+    }
+  }
+
+  async function ensureSampleWorkspace() {
+    // Only populates an empty workspace; existing data is left untouched.
+    try {
+      await fetch("/api/sample-data", { method: "POST" });
+    } catch {
+      // The dashboard also offers a one-click "Load sample data" fallback.
+    }
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -143,6 +180,7 @@ export default function LoginPage() {
       if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
+        await ensureSampleWorkspace();
         router.replace("/dashboard");
         router.refresh();
       } else {
@@ -153,6 +191,7 @@ export default function LoginPage() {
         });
         if (error) throw error;
         if (data.session) {
+          await ensureSampleWorkspace();
           router.replace("/dashboard");
           router.refresh();
         } else {
@@ -192,6 +231,31 @@ export default function LoginPage() {
               <div>
                 <p className="login-app-name">Deal Radar</p>
                 <p className="login-tagline">Deal closing assistant</p>
+              </div>
+            </div>
+
+            <div className="login-demo">
+              <button
+                type="button"
+                className="login-demo-btn"
+                onClick={handleDemo}
+                disabled={loading || demoLoading}
+              >
+                {demoLoading ? (
+                  <span className="login-spinner" aria-hidden="true" />
+                ) : (
+                  <>
+                    <PlayIcon />
+                    Explore the live demo
+                    <ArrowIcon />
+                  </>
+                )}
+              </button>
+              <p className="login-demo-hint">
+                No account needed. Opens a sample workspace with 8 customers and 8 listings.
+              </p>
+              <div className="login-divider">
+                <span>or sign in with email</span>
               </div>
             </div>
 

@@ -63,7 +63,7 @@ export default function AppShell({
       {/* Mobile top bar */}
       <header className="mobile-top-bar fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 border-b border-gray-200/70 bg-white/90 px-4 py-2 backdrop-blur-xl md:hidden">
         <Link href="/dashboard" className="flex min-w-0 items-center gap-2">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 shadow-md shadow-indigo-500/20">
+          <span className="brand-gradient flex h-8 w-8 shrink-0 items-center justify-center rounded-lg shadow-md shadow-indigo-500/20">
             <RadarIcon className="h-4 w-4 text-white" />
           </span>
           <span className="truncate text-[15px] font-bold text-gray-800">

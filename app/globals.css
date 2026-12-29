@@ -135,7 +135,11 @@ body {
     @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 disabled:pointer-events-none disabled:opacity-50;
   }
   .btn-primary {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 bg-gradient-to-l from-indigo-500 to-violet-500 text-white shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/30 hover:brightness-105 active:scale-[0.98];
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-white transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/30 hover:brightness-105 active:scale-[0.98];
+    /* Plain CSS gradient + solid fallback so older mobile browsers never
+       render the button without its background. */
+    background-color: #6366f1;
+    background-image: linear-gradient(90deg, #6366f1, #8b5cf6);
   }
   .btn-glow {
     @apply shadow-lg shadow-indigo-500/30;
@@ -160,6 +164,11 @@ body {
   .badge {
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium leading-none;
   }
+}
+
+.brand-gradient {
+  background-color: #6366f1;
+  background-image: linear-gradient(135deg, #6366f1, #8b5cf6);
 }
 
 /* ---------- login screen ---------- */
@@ -303,6 +312,59 @@ body {
   font-size: 0.75rem;
   color: #16a34a;
   animation: fade-in 0.3s ease both;
+}
+
+.login-demo {
+  margin-bottom: 0.25rem;
+}
+.login-demo-btn {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.95rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #6366f1;
+  background-image: linear-gradient(90deg, #6366f1, #8b5cf6);
+  box-shadow: 0 12px 26px -10px rgb(99 102 241 / 0.65);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.login-demo-btn:hover {
+  filter: brightness(1.05);
+}
+.login-demo-btn:active {
+  transform: scale(0.985);
+}
+.login-demo-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.login-demo-hint {
+  margin-top: 0.55rem;
+  text-align: center;
+  font-size: 0.68rem;
+  line-height: 1.55;
+  color: #8b93a5;
+}
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 1.05rem 0 0.95rem;
+  font-size: 0.68rem;
+  color: #9ca3af;
+}
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #eef0f5;
 }
 
 .login-toggle {
@@ -646,10 +708,16 @@ body {
 .mobile-top-bar {
   padding-top: calc(0.5rem + env(safe-area-inset-top));
   padding-bottom: 0.5rem;
+  background-color: rgb(255 255 255 / 0.96);
+  border-bottom-color: rgb(229 231 235 / 0.8);
+  box-shadow: 0 1px 10px rgb(15 23 42 / 0.04);
 }
 
 .mobile-bottom-nav {
   padding-bottom: env(safe-area-inset-bottom);
+  background-color: rgb(255 255 255 / 0.98);
+  border-top-color: rgb(229 231 235 / 0.9);
+  box-shadow: 0 -8px 24px rgb(15 23 42 / 0.06);
 }
 
 .mobile-nav-inner {
@@ -682,10 +750,10 @@ body {
     min-height: 3.25rem;
     margin: 0.2rem 0.1rem;
     padding: 0.35rem 0.25rem;
-    font-size: 0.66rem;
+    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.01em;
-    color: #9ca3af;
+    color: #7f889c;
     flex: 1;
     border-radius: 0.9rem;
     transition: all 0.2s ease;
@@ -695,7 +763,7 @@ body {
   }
   .mobile-nav-item-active {
     color: #4f46e5;
-    background: rgb(99 102 241 / 0.1);
+    background: #eef2ff;
   }
 }
 @media (min-width: 768px) {

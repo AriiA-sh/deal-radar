@@ -22,7 +22,7 @@ export default async function SettingsPage() {
       <div className="max-w-xl space-y-3 sm:space-y-4">
         <div className="card min-w-0 animate-fade-up d1">
           <div className="mb-1 flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 text-sm font-bold text-white shadow-md shadow-indigo-500/25">
+            <div className="brand-gradient flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold text-white shadow-md shadow-indigo-500/25">
               {(user?.email?.[0] ?? "?").toLocaleUpperCase()}
             </div>
             <h3 className="font-bold text-gray-800">Profile</h3>

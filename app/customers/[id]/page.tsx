@@ -23,9 +23,9 @@ import type { Customer, Interaction, Property, AiSignals } from "@/types";
 export const dynamic = "force-dynamic";
 
 function factorBarColor(v: number): string {
-  if (v >= 0.7) return "from-emerald-400 to-green-400";
-  if (v >= 0.4) return "from-amber-400 to-orange-400";
-  return "from-rose-400 to-red-300";
+  if (v >= 0.7) return "bg-emerald-400 from-emerald-400 to-green-400";
+  if (v >= 0.4) return "bg-amber-400 from-amber-400 to-orange-400";
+  return "bg-rose-400 from-rose-400 to-red-300";
 }
 
 const outcomeColors: Record<string, string> = {
