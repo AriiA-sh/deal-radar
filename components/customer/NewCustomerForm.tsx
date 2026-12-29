@@ -56,75 +56,80 @@ export default function NewCustomerForm() {
 
   if (!open)
     return (
-      <button className="btn-primary btn-glow" onClick={() => setOpen(true)}>
+      <button
+        type="button"
+        className="btn-primary btn-glow w-full sm:w-auto"
+        onClick={() => setOpen(true)}
+      >
         <PlusIcon className="h-4 w-4" />
         New customer
       </button>
     );
 
   return (
-    <div className="card w-full max-w-2xl animate-scale-in border-indigo-100">
-      <div className="mb-4 flex items-center justify-between">
+    <div className="card w-full max-w-2xl animate-scale-in border-indigo-100 p-4 sm:p-5">
+      <div className="mb-4 flex items-center justify-between gap-3">
         <h3 className="font-bold text-gray-800">New customer</h3>
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="text-sm text-gray-300 transition-colors hover:text-gray-500"
+          aria-label="Close new customer form"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full text-base text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
         >
           ✕
         </button>
       </div>
-      <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3">
-        <div>
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="min-w-0">
           <label className="label">Name *</label>
-          <input name="name" className="input" required />
+          <input name="name" className="input" autoComplete="name" required />
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="label">Phone</label>
-          <input name="phone" className="input" dir="ltr" />
+          <input name="phone" type="tel" inputMode="tel" autoComplete="tel" className="input" dir="ltr" />
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="label">Deal type</label>
           <select name="intent" className="input">
             <option value="buy">Buy</option>
             <option value="rent">Rent</option>
           </select>
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="label">Areas (comma-separated)</label>
           <input name="areas" className="input" placeholder="North London, Kensington" />
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="label">Min budget (Toman)</label>
-          <input name="budget_min" type="number" className="input" dir="ltr" min={0} />
+          <input name="budget_min" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="label">Max budget (Toman)</label>
-          <input name="budget_max" type="number" className="input" dir="ltr" min={0} />
+          <input name="budget_max" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="label">Min area (m²)</label>
-          <input name="min_area_m2" type="number" className="input" dir="ltr" min={0} />
+          <input name="min_area_m2" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="label">Bedrooms</label>
-          <input name="bedrooms" type="number" className="input" dir="ltr" min={0} />
+          <input name="bedrooms" type="number" inputMode="numeric" className="input" dir="ltr" min={0} />
         </div>
-        <div className="col-span-2">
+        <div className="min-w-0 sm:col-span-2">
           <label className="label">Must-haves (comma-separated)</label>
           <input name="must_haves" className="input" placeholder="Elevator, balcony" />
         </div>
-        <label className="col-span-2 flex items-center gap-2 text-sm text-gray-600">
+        <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-gray-600 sm:col-span-2">
           <input type="checkbox" name="parking_required" className="h-4 w-4 rounded accent-indigo-600" />
           Parking required
         </label>
 
-        {error && <p className="col-span-2 login-error">{error}</p>}
-        <div className="col-span-2 flex gap-2">
-          <button type="submit" className="btn-primary" disabled={loading}>
+        {error && <p className="login-error sm:col-span-2">{error}</p>}
+        <div className="flex gap-2 sm:col-span-2">
+          <button type="submit" className="btn-primary flex-1 sm:flex-none" disabled={loading}>
             {loading ? "..." : "Save customer"}
           </button>
-          <button type="button" className="btn-ghost" onClick={() => setOpen(false)}>
+          <button type="button" className="btn-ghost flex-1 sm:flex-none" onClick={() => setOpen(false)}>
             Cancel
           </button>
         </div>

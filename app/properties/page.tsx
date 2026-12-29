@@ -25,10 +25,12 @@ export default async function PropertiesPage() {
 
   return (
     <AppShell active="/properties">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 animate-fade-up">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 animate-fade-up sm:mb-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-gray-800">Listings</h1>
-          <p className="mt-1 text-[13px] text-gray-400">
+          <h1 className="text-2xl font-extrabold leading-tight text-gray-800 sm:text-3xl">
+            Listings
+          </h1>
+          <p className="mt-1 text-xs text-gray-400 sm:text-[13px]">
             {properties.length.toLocaleString("en-US")} listings
           </p>
         </div>
@@ -36,7 +38,7 @@ export default async function PropertiesPage() {
       </div>
 
       {error && (
-        <div className="card animate-scale-in border-red-200 bg-red-50/80 text-sm text-red-600">
+        <div className="card animate-scale-in break-words border-red-200 bg-red-50/80 text-sm text-red-600">
           {(error as Error).message}
         </div>
       )}
@@ -48,33 +50,33 @@ export default async function PropertiesPage() {
         </div>
       )}
 
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         {properties.map((p, i) => (
           <Link
             key={p.id}
             href={`/properties/${p.id}`}
-            className="card-hover flex items-center justify-between gap-4 animate-fade-up"
+            className="card-hover flex flex-col gap-2 p-4 animate-fade-up sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-5"
             style={{ animationDelay: `${80 + i * 50}ms` }}
           >
             <div className="min-w-0 flex-1">
-              <p className="flex flex-wrap items-center gap-2 font-bold text-gray-800">
+              <p className="flex flex-wrap items-center gap-2 break-words font-bold text-gray-800">
                 {p.title}
                 <span className={`badge ${statusColors[p.status]} text-[10px]`}>
                   {STATUS_LABELS[p.status]}
                 </span>
               </p>
-              <p className="mt-1.5 text-[11px] text-gray-400">
+              <p className="mt-1.5 break-words text-[11px] leading-5 text-gray-400">
                 {[p.area, p.neighborhood].filter(Boolean).join(" / ") || "No area"}
                 <span className="mx-1 text-gray-200">—</span>
                 {p.area_m2.toLocaleString("en-US")} m²
                 {p.bedrooms > 0 && (
-                  <span className="text-gray-300">
+                  <span className="text-gray-400">
                     <span className="mx-1 text-gray-200">—</span>
                     {p.bedrooms.toLocaleString("en-US")} bed
                   </span>
                 )}
                 {p.parking && (
-                  <span className="text-gray-300">
+                  <span className="text-gray-400">
                     <span className="mx-1 text-gray-200">—</span>
                     Parking
                   </span>
@@ -82,8 +84,8 @@ export default async function PropertiesPage() {
               </p>
             </div>
 
-            <div className="text-end">
-              <p className="whitespace-nowrap text-sm font-extrabold text-indigo-700">
+            <div className="sm:text-end">
+              <p className="whitespace-nowrap text-sm font-extrabold text-indigo-700 sm:text-base">
                 {formatToman(p.price)}
               </p>
             </div>

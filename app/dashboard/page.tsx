@@ -36,16 +36,18 @@ export default async function DashboardPage() {
 
   return (
     <AppShell active="/dashboard">
-      <div className="mb-8 animate-fade-up">
-        <p className="mb-1 text-sm text-indigo-500">{date}</p>
-        <h1 className="text-2xl font-extrabold text-gray-800">{greeting}</h1>
-        <p className="mt-1.5 text-[13px] text-gray-400">
+      <div className="mb-6 animate-fade-up sm:mb-8">
+        <p className="mb-1 text-xs text-indigo-500 sm:text-sm">{date}</p>
+        <h1 className="text-2xl font-extrabold leading-tight text-gray-800 sm:text-3xl">
+          {greeting}
+        </h1>
+        <p className="mt-1.5 text-xs leading-5 text-gray-400 sm:text-[13px]">
           The deals most worth following up on right now
         </p>
       </div>
 
       {error && (
-        <div className="card animate-scale-in border-red-200 bg-red-50/80 text-sm text-red-600">
+        <div className="card animate-scale-in break-words border-red-200 bg-red-50/80 text-sm text-red-600">
           Failed to load data: {error}
         </div>
       )}
@@ -59,7 +61,7 @@ export default async function DashboardPage() {
           <p className="mb-4 text-xs text-gray-400">
             Add a few customers and listings and your priorities will appear here.
           </p>
-          <div className="flex justify-center gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
             <Link href="/customers" className="btn-primary btn-glow text-xs">
               Add customer
             </Link>
@@ -70,7 +72,7 @@ export default async function DashboardPage() {
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
         {feed.map((card, i) => (
           <TodayCardItem
             key={`${card.kind}-${card.customer_id ?? card.property_id}-${i}`}

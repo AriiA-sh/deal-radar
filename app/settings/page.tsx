@@ -10,22 +10,24 @@ export default async function SettingsPage() {
 
   return (
     <AppShell active="/settings">
-      <div className="mb-6 animate-fade-up">
-        <h1 className="text-2xl font-extrabold text-gray-800">Settings</h1>
-        <p className="mt-1 text-[13px] text-gray-400">
+      <div className="mb-5 animate-fade-up sm:mb-6">
+        <h1 className="text-2xl font-extrabold leading-tight text-gray-800 sm:text-3xl">
+          Settings
+        </h1>
+        <p className="mt-1 text-xs text-gray-400 sm:text-[13px]">
           Account settings and service status
         </p>
       </div>
 
-      <div className="max-w-xl space-y-4">
-        <div className="card animate-fade-up d1">
+      <div className="max-w-xl space-y-3 sm:space-y-4">
+        <div className="card min-w-0 animate-fade-up d1">
           <div className="mb-1 flex items-center gap-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 text-sm font-bold text-white shadow-md shadow-indigo-500/25">
               {(user?.email?.[0] ?? "?").toLocaleUpperCase()}
             </div>
             <h3 className="font-bold text-gray-800">Profile</h3>
           </div>
-          <p className="mt-3 text-sm text-gray-600" dir="ltr">
+          <p className="mt-3 break-all text-sm leading-6 text-gray-600" dir="ltr">
             {user?.email ?? "—"}
           </p>
           <p className="mt-1 text-xs text-gray-400">
@@ -33,7 +35,7 @@ export default async function SettingsPage() {
           </p>
         </div>
 
-        <div className="card animate-fade-up d2">
+        <div className="card min-w-0 animate-fade-up d2">
           <h3 className="mb-2 font-bold text-gray-800">Currency</h3>
           <p className="text-sm text-gray-600">Toman</p>
           <p className="mt-1 text-xs text-gray-400">
@@ -41,7 +43,7 @@ export default async function SettingsPage() {
           </p>
         </div>
 
-        <div className="card animate-fade-up d3">
+        <div className="card min-w-0 animate-fade-up d3">
           <div className="mb-2 flex items-center gap-2">
             <h3 className="font-bold text-gray-800">AI Insight</h3>
             <span

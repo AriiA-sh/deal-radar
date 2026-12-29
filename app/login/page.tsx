@@ -178,16 +178,16 @@ export default function LoginPage() {
       <div className="login-blob blob-a" aria-hidden="true" />
       <div className="login-blob blob-b" aria-hidden="true" />
 
-      <div className="relative grid min-h-screen lg:grid-cols-2">
+      <div className="relative grid min-h-dvh lg:grid-cols-2">
         <section className="login-form-side">
-          <div className="mb-7 flex flex-col items-center gap-1 lg:hidden">
+          <div className="login-mobile-brand flex flex-col items-center gap-1.5 lg:hidden">
             <RadarMark />
             <h1 className="login-app-name">Deal Radar</h1>
             <p className="login-tagline">The smart deal-closing assistant for real estate agents</p>
           </div>
 
           <div className="login-card">
-            <div className="login-logo-row">
+            <div className="login-logo-row login-card-logo">
               <RadarMark />
               <div>
                 <p className="login-app-name">Deal Radar</p>

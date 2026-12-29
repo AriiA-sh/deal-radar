@@ -53,11 +53,11 @@ export default function NewInteractionForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="card animate-scale-in space-y-3.5 border-indigo-100"
+      className="card min-w-0 animate-scale-in space-y-3.5 border-indigo-100"
     >
       <h3 className="font-bold text-gray-800">New interaction</h3>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="min-w-0">
           <label className="label">Type</label>
           <select name="type" className="input">
             <option value="call">Call</option>
@@ -66,7 +66,7 @@ export default function NewInteractionForm({
             <option value="message">Message</option>
           </select>
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="label">Outcome</label>
           <select name="outcome" className="input">
             <option value="positive">Positive</option>
@@ -74,7 +74,7 @@ export default function NewInteractionForm({
             <option value="negative">Negative</option>
           </select>
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="label">Main objection</label>
           <select name="objection" className="input" defaultValue="none">
             {Object.entries(OBJECTION_LABELS).map(([k, v]) => (
@@ -84,7 +84,7 @@ export default function NewInteractionForm({
             ))}
           </select>
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="label">Related listing</label>
           <select name="property_id" className="input" defaultValue="">
             <option value="">— No listing —</option>
@@ -96,7 +96,7 @@ export default function NewInteractionForm({
           </select>
         </div>
       </div>
-      <div>
+      <div className="min-w-0">
         <label className="label">Short notes (a few words at least, for smart analysis)</label>
         <textarea
           name="notes"

@@ -85,7 +85,7 @@ export default function TodayCardItem({
         </span>
       </div>
 
-      <p className="mb-2 text-sm font-bold leading-6 text-gray-800">
+      <p className="mb-2 break-words text-sm font-bold leading-6 text-gray-800">
         {card.title}
       </p>
 
@@ -100,9 +100,9 @@ export default function TodayCardItem({
         </ul>
       )}
 
-      <div className="flex items-center gap-2 rounded-xl bg-indigo-50/80 px-3 py-2 text-[11px] font-medium text-indigo-600">
-        <SparkleIcon className="h-3.5 w-3.5 flex-shrink-0" />
-        <span className="truncate">Next step: {card.next_action}</span>
+      <div className="flex items-start gap-2 rounded-xl bg-indigo-50/80 px-3 py-2 text-[11px] font-medium leading-5 text-indigo-600">
+        <SparkleIcon className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
+        <span className="min-w-0 break-words">Next step: {card.next_action}</span>
       </div>
     </Link>
   );

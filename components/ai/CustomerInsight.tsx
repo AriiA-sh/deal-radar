@@ -43,21 +43,23 @@ export default function CustomerInsight({
   }, [load]);
 
   return (
-    <div className="card relative overflow-hidden animate-fade-up d1">
+    <div className="card relative min-w-0 overflow-hidden animate-fade-up d1">
       <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-l from-indigo-500 via-violet-500 to-fuchsia-400" />
-      <div className="mb-3 flex items-center gap-2">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 shadow-md shadow-indigo-500/25">
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 shadow-md shadow-indigo-500/25">
           <SparkleIcon className="h-5 w-5 text-white" />
         </div>
-        <div className="flex-1">
-          <h3 className="font-bold text-gray-800">The story behind this deal</h3>
-          <p className="text-[10px] text-gray-400">Insight generated from score & interactions</p>
+        <div className="min-w-0 flex-1">
+          <h3 className="break-words font-bold leading-6 text-gray-800">
+            The story behind this deal
+          </h3>
+          <p className="text-[10px] leading-4 text-gray-400">Insight generated from score & interactions</p>
         </div>
         {state.kind === "done" && (
           <button
             type="button"
             onClick={load}
-            className="rounded-xl border border-gray-200 px-2.5 py-1.5 text-[11px] text-gray-500 transition-all hover:border-indigo-200 hover:text-indigo-600"
+            className="min-h-10 shrink-0 rounded-xl border border-gray-200 px-3 py-1.5 text-[11px] text-gray-500 transition-all hover:border-indigo-200 hover:text-indigo-600"
             title="Refresh insight"
           >
             ↻ Refresh
@@ -87,9 +89,11 @@ export default function CustomerInsight({
       )}
 
       {state.kind === "error" && (
-        <div className="flex items-center justify-between gap-3 rounded-xl bg-rose-50 p-3.5">
-          <p className="text-xs text-rose-600">Insight unavailable: {state.text}</p>
-          <button type="button" onClick={load} className="btn-ghost text-[11px]">
+        <div className="flex flex-col items-stretch gap-3 rounded-xl bg-rose-50 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="break-words text-xs leading-5 text-rose-600">
+            Insight unavailable: {state.text}
+          </p>
+          <button type="button" onClick={load} className="btn-ghost shrink-0 text-[11px]">
             Try again
           </button>
         </div>
@@ -97,10 +101,10 @@ export default function CustomerInsight({
 
       {state.kind === "done" && state.text && (
         <>
-          <p className="text-sm leading-7 text-gray-600">{state.text}</p>
-          <p className="mt-3 flex items-center gap-1.5 text-[10px] text-gray-300">
-            <SparkleIcon className="h-3 w-3" />
-            Current score: {score.toLocaleString("en-US")} — generated with AI
+          <p className="break-words text-sm leading-7 text-gray-600">{state.text}</p>
+          <p className="mt-3 flex items-start gap-1.5 text-[10px] leading-4 text-gray-300">
+            <SparkleIcon className="mt-0.5 h-3 w-3 shrink-0" />
+            <span>Current score: {score.toLocaleString("en-US")} — generated with AI</span>
           </p>
         </>
       )}

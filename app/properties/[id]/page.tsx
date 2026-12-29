@@ -49,16 +49,18 @@ export default async function PropertyDetailPage({
     <AppShell active="/properties">
       <Link
         href="/properties"
-        className="mb-5 inline-flex items-center gap-1.5 text-[11px] font-medium text-indigo-500 transition-colors hover:text-indigo-700 animate-fade-up"
+        className="mb-4 inline-flex min-h-10 items-center gap-1.5 text-xs font-medium text-indigo-500 transition-colors hover:text-indigo-700 animate-fade-up sm:mb-5"
       >
         <ArrowBackIcon className="h-3.5 w-3.5 rotate-180" />
         Back to listings
       </Link>
 
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-6 animate-fade-up d1">
-        <div>
-          <h1 className="text-2xl font-extrabold text-gray-800">{property.title}</h1>
-          <p className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-gray-500">
+      <div className="mb-5 flex flex-col gap-2 animate-fade-up d1 sm:mb-6 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-6">
+        <div className="min-w-0">
+          <h1 className="break-words text-xl font-extrabold leading-tight text-gray-800 sm:text-2xl">
+            {property.title}
+          </h1>
+          <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-500 sm:mt-1.5 sm:text-sm">
             {[property.area, property.neighborhood].filter(Boolean).join(" / ") || "No area"}
             <span className="text-gray-300">|</span>
             <span className="badge bg-emerald-50 text-emerald-600">
@@ -66,34 +68,34 @@ export default async function PropertyDetailPage({
             </span>
           </p>
         </div>
-        <p className="whitespace-nowrap text-lg font-extrabold text-indigo-700">
+        <p className="text-lg font-extrabold text-indigo-700 sm:whitespace-nowrap">
           {formatToman(property.price)}
         </p>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="card animate-fade-up d2">
-          <h3 className="mb-4 font-bold text-gray-800">Details</h3>
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
+        <div className="card min-w-0 animate-fade-up d2">
+          <h3 className="mb-3 font-bold text-gray-800 sm:mb-4">Details</h3>
           <div className="grid grid-cols-2 gap-2.5 text-sm text-gray-600">
-            <div className="rounded-xl bg-gray-50 px-3 py-2.5">
+            <div className="min-w-0 rounded-xl bg-gray-50 px-3 py-2.5">
               <p className="text-[10px] text-gray-400">Area</p>
-              <p className="font-medium">{property.area_m2.toLocaleString("en-US")} m²</p>
+              <p className="break-words font-medium">{property.area_m2.toLocaleString("en-US")} m²</p>
             </div>
-            <div className="rounded-xl bg-gray-50 px-3 py-2.5">
+            <div className="min-w-0 rounded-xl bg-gray-50 px-3 py-2.5">
               <p className="text-[10px] text-gray-400">Bedrooms</p>
               <p className="font-medium">{property.bedrooms.toLocaleString("en-US")}</p>
             </div>
-            <div className="rounded-xl bg-gray-50 px-3 py-2.5">
+            <div className="min-w-0 rounded-xl bg-gray-50 px-3 py-2.5">
               <p className="text-[10px] text-gray-400">Floor</p>
               <p className="font-medium">{property.floor?.toLocaleString("en-US") ?? "—"}</p>
             </div>
-            <div className="rounded-xl bg-gray-50 px-3 py-2.5">
+            <div className="min-w-0 rounded-xl bg-gray-50 px-3 py-2.5">
               <p className="text-[10px] text-gray-400">Building age</p>
               <p className="font-medium">{property.age_years.toLocaleString("en-US")} years</p>
             </div>
-            <div className="col-span-2 rounded-xl bg-gray-50 px-3 py-2.5">
+            <div className="col-span-2 min-w-0 rounded-xl bg-gray-50 px-3 py-2.5">
               <p className="text-[10px] text-gray-400">Features</p>
-              <p className="mt-0.5 font-medium">
+              <p className="mt-0.5 break-words font-medium">
                 {property.features.length ? property.features.join(", ") : "—"}
                 {property.parking && <span className="ms-2">• Parking</span>}
               </p>
@@ -104,8 +106,8 @@ export default async function PropertyDetailPage({
           </div>
         </div>
 
-        <div className="card animate-fade-up d3">
-          <h3 className="mb-4 font-bold text-gray-800">Matching customers</h3>
+        <div className="card min-w-0 animate-fade-up d3">
+          <h3 className="mb-3 font-bold text-gray-800 sm:mb-4">Matching customers</h3>
           {matches.length === 0 ? (
             <p className="text-xs text-gray-400">No customers yet.</p>
           ) : (
@@ -116,12 +118,12 @@ export default async function PropertyDetailPage({
                   href={`/customers/${customer.id}`}
                   className="group block rounded-xl border border-gray-100 p-3 transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
                 >
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm font-bold text-gray-700 group-hover:text-indigo-700">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="min-w-0 break-words text-sm font-bold text-gray-700 group-hover:text-indigo-700">
                       {customer.name}
                     </p>
                     <span
-                      className={`badge text-[11px] font-bold ${
+                      className={`badge shrink-0 text-[11px] font-bold ${
                         match.score >= 70
                           ? "bg-emerald-50 text-emerald-600"
                           : match.score >= 45
@@ -132,7 +134,7 @@ export default async function PropertyDetailPage({
                       {match.score.toLocaleString("en-US")}%
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] leading-4 text-gray-400">
+                  <p className="mt-1 break-words text-[11px] leading-5 text-gray-400">
                     {match.reasons
                       .filter((r) => r.detail)
                       .slice(0, 3)
@@ -145,8 +147,8 @@ export default async function PropertyDetailPage({
           )}
         </div>
 
-        <div className="card lg:col-span-2 animate-fade-up d4">
-          <h3 className="mb-4 font-bold text-gray-800">Logged feedback</h3>
+        <div className="card min-w-0 lg:col-span-2 animate-fade-up d4">
+          <h3 className="mb-3 font-bold text-gray-800 sm:mb-4">Logged feedback</h3>
           {feedbacks.length === 0 ? (
             <p className="text-xs text-gray-400">
               No feedback from viewings of this listing yet.
@@ -175,7 +177,11 @@ export default async function PropertyDetailPage({
                       {formatDate(f.created_at)}
                     </span>
                   </div>
-                  {f.notes && <p className="mt-2 text-sm text-gray-500">{f.notes}</p>}
+                  {f.notes && (
+                    <p className="mt-2 break-words text-sm leading-6 text-gray-500">
+                      {f.notes}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>

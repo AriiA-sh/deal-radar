@@ -14,10 +14,17 @@
   --border: #eef0f5;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
+  min-height: 100dvh;
+  overflow-x: clip;
   background: var(--bg);
   color: #1f2430;
   font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
   background-image:
     radial-gradient(60rem 32rem at 100% -8%, rgb(165 180 252 / 0.28), transparent 60%),
     radial-gradient(48rem 30rem at -8% 24%, rgb(196 181 253 / 0.22), transparent 55%),
@@ -562,7 +569,7 @@ body {
   height: 100vh;
   flex-shrink: 0;
   padding: 1rem;
-  border-left: 1px solid rgb(238 240 245 / 0.9);
+  border-right: 1px solid rgb(238 240 245 / 0.9);
   background: rgb(255 255 255 / 0.7);
   backdrop-filter: blur(20px);
   animation: fade-in 0.4s ease both;
@@ -635,29 +642,164 @@ body {
   box-shadow: 0 0 6px rgb(255 255 255 / 0.6);
 }
 
-/* mobile bottom nav */
+/* ---------- mobile app shell ---------- */
+.mobile-top-bar {
+  padding-top: env(safe-area-inset-top);
+}
+
+.mobile-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.mobile-nav-inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  padding: 0.25rem 0.4rem;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem;
+  padding-top: calc(4.5rem + env(safe-area-inset-top));
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .app-main {
+    padding: 1.75rem 2rem;
+  }
+}
+
 @media (max-width: 767px) {
   .mobile-nav-item {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 0.15rem;
-    padding: 0.4rem 0.35rem 0.25rem;
-    font-size: 0.6rem;
-    font-weight: 500;
+    min-height: 3.25rem;
+    margin: 0.2rem 0.1rem;
+    padding: 0.35rem 0.25rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
     color: #9ca3af;
     flex: 1;
+    border-radius: 0.9rem;
     transition: all 0.2s ease;
   }
   .mobile-nav-item:active {
-    transform: scale(0.95);
+    transform: scale(0.96);
   }
   .mobile-nav-item-active {
-    color: #6366f1;
-    background: rgb(99 102 241 / 0.06);
-    border-radius: 0.6rem 0.6rem 0 0;
+    color: #4f46e5;
+    background: rgb(99 102 241 / 0.1);
   }
 }
 @media (min-width: 768px) {
   .mobile-nav-item { display: none; }
+}
+
+/* ---------- mobile form ergonomics ---------- */
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* 16px inputs prevent iOS Safari from zooming the page on focus. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .input {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+
+  input.input,
+  select.input {
+    min-height: 2.75rem;
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-ghost {
+    min-height: 2.75rem;
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+
+  .score-ring-wrapper {
+    width: 5.75rem;
+    height: 5.75rem;
+  }
+}
+
+/* ---------- mobile login polish ---------- */
+@media (max-width: 1023px) {
+  .login-card-logo {
+    display: none;
+  }
+}
+
+.login-mobile-brand {
+  margin-bottom: 1.5rem;
+}
+.login-mobile-brand .login-tagline {
+  margin-top: 0;
+  max-width: 18rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .login-shell {
+    min-height: 100dvh;
+  }
+  .login-form-side {
+    padding: 1.75rem 1rem max(1.75rem, env(safe-area-inset-bottom));
+    padding-top: max(1.75rem, env(safe-area-inset-top));
+  }
+  .login-card {
+    padding: 1.5rem 1.2rem 1.25rem;
+    border-radius: 1.5rem;
+  }
+  .login-blob {
+    filter: blur(48px);
+  }
+  .blob-a {
+    width: 18rem;
+    height: 18rem;
+    right: -7rem;
+    top: -7rem;
+  }
+  .blob-b {
+    width: 16rem;
+    height: 16rem;
+    left: -6rem;
+    bottom: -7rem;
+  }
+  .login-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+  }
+  .login-trust {
+    margin-top: 1.1rem;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }
